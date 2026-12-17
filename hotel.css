@@ -42,6 +42,16 @@
     linear-gradient(to right, rgba(18, 26, 36, 0.74), rgba(18, 26, 36, 0.34) 46%, rgba(18, 26, 36, 0.05) 80%);
 }
 
+/* A photo taken at night needs less shade */
+@media (min-width: 769px) {
+  .hotel-top .hero-shade.is-soft {
+    background:
+      linear-gradient(to top, var(--navy) 0%, rgba(30, 43, 58, 0.4) 18%, rgba(30, 43, 58, 0) 40%),
+      radial-gradient(60% 46% at 14% 40%, rgba(12, 18, 26, 0.78), rgba(12, 18, 26, 0.62) 45%, rgba(12, 18, 26, 0) 100%),
+      linear-gradient(to right, rgba(18, 26, 36, 0.34), rgba(18, 26, 36, 0) 60%);
+  }
+}
+
 .hotel-top .hero-title {
   margin-bottom: 14px;
 }
