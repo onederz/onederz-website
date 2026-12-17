@@ -1,0 +1,7 @@
+# Not part of the website
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/
+_backup/

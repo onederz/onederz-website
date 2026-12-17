@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Onederz Phnom Penh | Social Hotel &amp; Hostel with Rooftop Pool near Riverside</title>
+  <meta name="description" content="Social hotel and hostel in Phnom Penh with a rooftop pool, restaurant and bar. Dorm beds and private rooms, 5 minutes on foot from the Riverside and the Night Market.">
+  <link rel="icon" type="image/png" href="../mobile-image/logo.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="../hotel.css">
+</head>
+<body class="is-loading" data-hotel="phnom-penh" data-root="../">
+
+  <!-- ========== PLACE ICONS: one landmark per stop, used with <use href="#place-..."> ========== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Siem Reap: Angkor Wat -->
+    <symbol id="place-siem-reap" viewBox="0 0 48 48">
+      <path d="M18 30V19h1.500v-5H21V9.500h1.500L24 3l1.500 6.500H27V14h1.500v5H30v11M6 30v-8h1.500v-4.500h2L11 11.500l1.500 6h2V22H16v8M32 30v-8h1.500v-4.500h2l1.500-6 1.500 6h2V22H42v8"/>
+      <path d="M4 30h40v9H4zM21.500 39v-3.500a2.500 2.500 0 0 1 5 0V39M10 34v5M15.500 34v5M32.500 34v5M38 34v5M2 44h44"/>
+    </symbol>
+    <!-- Phnom Penh: the Royal Palace -->
+    <symbol id="place-phnom-penh" viewBox="0 0 48 48">
+      <path d="M24 2v8c1 5 5 9 11 10H13c6-1 10-5 11-10M17 20v5M31 20v5"/>
+      <path d="M15 25h18c2 3.500 6 6 12 6.500H3C9 31 13 28.500 15 25zM9 31.500V42M18 31.500V42M30 31.500V42M39 31.500V42M5 42h38M3 46h42"/>
+    </symbol>
+    <!-- Kampot: Kampot pepper -->
+    <symbol id="place-kampot" viewBox="0 0 48 48">
+      <path d="M28 9C19 5 8 10 5 25c10 3 21-3 23-16zM10 21.500c5-2 9.500-5 13-8.500M28 9c3-1 5-3 6-6"/>
+      <circle cx="32.500" cy="14" r="3.300"/><circle cx="39.500" cy="16.500" r="3.300"/><circle cx="29.500" cy="21.500" r="3.300"/><circle cx="36.700" cy="23.500" r="3.300"/><circle cx="27.500" cy="29" r="3.300"/><circle cx="34.500" cy="31" r="3.300"/><circle cx="26.500" cy="36.500" r="3.300"/><circle cx="33" cy="38.500" r="3.300"/><circle cx="28.500" cy="43.500" r="2.800"/>
+    </symbol>
+    <!-- Sihanoukville: the island ferry -->
+    <symbol id="place-sihanoukville" viewBox="0 0 48 48">
+      <path d="M18 14V7h6v7M10 27l1-13h19l8 13M16 19h3.500v3.500H16zM24 19h3.500v3.500H24zM3 27h43l-6 10H9z"/>
+      <path d="M3 42.500c3.500 0 3.500 2.500 7 2.500s3.500-2.500 7-2.500 3.500 2.500 7 2.500 3.500-2.500 7-2.500 3.500 2.500 7 2.500 3.500-2.500 7-2.500"/>
+    </symbol>
+    <!-- Koh Rong Sanloem: beach umbrella and lounger -->
+    <symbol id="place-koh-rong-sanloem" viewBox="0 0 48 48">
+      <path transform="rotate(-15 20 22)" d="M4 22a16 16 0 0 1 32 0zM20 6c-5 4-6.500 10-6.500 16M20 6c5 4 6.500 10 6.500 16M20 6V3.500M20 22v18.500"/>
+      <circle cx="41" cy="9" r="3.800"/>
+      <path d="M30 36h9.500l5-8M32 36v4.500M39 36v4.500M3 40.500h42M8 45h7M20 45h12M37 45h4"/>
+    </symbol>
+    <!-- Koh Rong: palm beach -->
+    <symbol id="place-koh-rong" viewBox="0 0 48 48">
+      <path d="M22.500 18c2 7 2.500 13 1 20M25.500 18c3 7 3.500 13 2.500 20"/>
+      <path d="M24 16C20 8 12 7 5 13c7-1 13 0 19 3zM24 16c-8-1-14 4-14 12 4-6 8-9 14-12zM24 16C25 8 32 3 40 6c-7 1-12 4-16 10zM24 16c8-3 16 0 18 8-5-5-11-7-18-8zM24 16c6 1 10 6 9 13-2-6-5-10-9-13z"/>
+      <path d="M4 44c4-4.500 11-6 20-6s16 1.500 20 6z"/>
+    </symbol>
+  </svg>
+
+  <!-- ========== LOADER ========== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img src="../mobile-image/onederzlogo.webp" alt="" class="loader-logo">
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <header class="nav" id="nav">
+    <nav class="nav-hotels" aria-label="Our hotels">
+      <div class="nav-hotels-inner">
+        <a href="../siem-reap/"><svg class="place-icon" aria-hidden="true"><use href="#place-siem-reap"/></svg>Siem Reap</a>
+        <a href="./" aria-current="page"><svg class="place-icon" aria-hidden="true"><use href="#place-phnom-penh"/></svg>Phnom Penh</a>
+        <a href="../kampot/"><svg class="place-icon" aria-hidden="true"><use href="#place-kampot"/></svg>Kampot</a>
+        <a href="../sihanoukville/"><svg class="place-icon" aria-hidden="true"><use href="#place-sihanoukville"/></svg>Sihanoukville</a>
+        <a href="../koh-rong-sanloem/"><svg class="place-icon" aria-hidden="true"><use href="#place-koh-rong-sanloem"/></svg>Koh Rong Sanloem</a>
+        <a href="../koh-rong/"><svg class="place-icon" aria-hidden="true"><use href="#place-koh-rong"/></svg>Koh Rong</a>
+      </div>
+    </nav>
+    <div class="nav-inner">
+      <a href="../" class="nav-logo" aria-label="Onederz home"></a>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="This hotel">
+          <a href="#accommodation">Rooms</a>
+          <a href="#facility">Facilities</a>
+          <a href="#dining">Food &amp; drinks</a>
+          <a href="#exp-content">What&rsquo;s on</a>
+          <a href="#location">Getting here</a>
+        </nav>
+        <a href="#heroBooking" class="btn btn-navy btn-sm nav-book">Book Now</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-screen menu for phones and tablets -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu-inner">
+      <p class="menu-label">Our hotels</p>
+      <ul class="menu-hostels">
+        <li><a href="../siem-reap/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-siem-reap"/></svg></span> Siem Reap</a></li>
+        <li><a href="./" aria-current="page"><span><svg class="place-icon" aria-hidden="true"><use href="#place-phnom-penh"/></svg></span> Phnom Penh</a></li>
+        <li><a href="../kampot/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-kampot"/></svg></span> Kampot</a></li>
+        <li><a href="../sihanoukville/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-sihanoukville"/></svg></span> Sihanoukville</a></li>
+        <li><a href="../koh-rong-sanloem/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-koh-rong-sanloem"/></svg></span> Koh Rong Sanloem</a></li>
+        <li><a href="../koh-rong/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-koh-rong"/></svg></span> Koh Rong</a></li>
+      </ul>
+      <p class="menu-label">Phnom Penh</p>
+      <div class="menu-links">
+        <a href="#accommodation">Rooms</a>
+        <a href="#facility">Facilities</a>
+        <a href="#dining">Food &amp; drinks</a>
+        <a href="#exp-content">What&rsquo;s on</a>
+        <a href="#location">Getting here</a>
+        <a href="../">Home page</a>
+      </div>
+      <a href="#heroBooking" class="btn btn-navy menu-book">Book Your Stay</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ========== TOP: photo with a small moving scene of the place ========== -->
+    <section class="hero hotel-top">
+      <img class="hero-media" src="phnom-penh-img/rooftop-view.webp" alt="" style="object-position: 50% 35%">
+      <img class="hero-media is-night" src="phnom-penh-img/1A1A1815.webp" alt="" style="object-position: 50% 35%">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Onederz Social Hotel &middot; Near the Riverside</p>
+        <h1 class="hero-title"><span class="line"><span>Phnom <em>Penh</em></span></span></h1>
+        <p class="hero-text">Book direct with us and get the best price.</p>
+      </div>
+      <form class="ticket is-dates" id="heroBooking" data-booking novalidate>
+        <input type="hidden" name="where" value="phnom-penh">
+        <div class="ticket-field">
+            <label for="heroIn" id="heroInLabel">Check in</label>
+            <button type="button" class="pick" id="heroIn" data-pick="checkin" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="heroInLabel heroIn">
+              <i class="far fa-calendar pick-cal" aria-hidden="true"></i>
+              <span class="pick-value is-empty">Add date</span>
+            </button>
+            <input type="hidden" name="checkin">
+          </div>
+        <div class="ticket-field">
+            <label for="heroOut" id="heroOutLabel">Check out</label>
+            <button type="button" class="pick" id="heroOut" data-pick="checkout" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="heroOutLabel heroOut">
+              <i class="far fa-calendar pick-cal" aria-hidden="true"></i>
+              <span class="pick-value is-empty">Add date</span>
+            </button>
+            <input type="hidden" name="checkout">
+          </div>
+        <button type="submit" class="ticket-btn"><i class="fas fa-search" aria-hidden="true"></i> <span>See prices</span></button>
+        <p class="ticket-error" role="alert"></p>
+      </form>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice">
+        <path class="soft" d="M0 222V146h70V222zM66 222V108h44V222zM114 222V134h58V222zM176 222V84h40V222zM222 222V152h70V222zM296 222V116h48V222zM350 222V140h62V222zM416 222V72h38V222zM460 222V128h60V222zM524 222V100h46V222zM576 222V148h60V222zM640 222V122h44V222zM690 222V158h50V222zM1034 222V152h46V222zM1084 222V106h42V222zM1130 222V136h62V222zM1196 222V62h40V222zM1240 222V120h56V222zM1300 222V92h44V222zM1348 222V142h52V222zM1402 222V112h46V222z"/><rect class="window" style="--d:0.98" x="18" y="156" width="5" height="7"/><rect class="window" style="--d:1.81" x="40" y="156" width="5" height="7"/><rect class="window" style="--d:2.57" x="7" y="169" width="5" height="7"/><rect class="window" style="--d:2.33" x="18" y="169" width="5" height="7"/><rect class="window" style="--d:2.78" x="29" y="169" width="5" height="7"/><rect class="window" style="--d:2.37" x="7" y="182" width="5" height="7"/><rect class="window" style="--d:1.59" x="29" y="182" width="5" height="7"/><rect class="window" style="--d:2.75" x="40" y="182" width="5" height="7"/><rect class="window" style="--d:2.34" x="18" y="195" width="5" height="7"/><rect class="window" style="--d:1.96" x="29" y="195" width="5" height="7"/><rect class="window" style="--d:3.09" x="40" y="195" width="5" height="7"/><rect class="window" style="--d:1.13" x="84" y="118" width="5" height="7"/><rect class="window" style="--d:1.90" x="73" y="144" width="5" height="7"/><rect class="window" style="--d:2.98" x="84" y="144" width="5" height="7"/><rect class="window" style="--d:1.73" x="84" y="157" width="5" height="7"/><rect class="window" style="--d:0.19" x="84" y="170" width="5" height="7"/><rect class="window" style="--d:3.14" x="84" y="183" width="5" height="7"/><rect class="window" style="--d:2.09" x="143" y="157" width="5" height="7"/><rect class="window" style="--d:1.56" x="121" y="170" width="5" height="7"/><rect class="window" style="--d:2.16" x="132" y="170" width="5" height="7"/><rect class="window" style="--d:1.76" x="143" y="170" width="5" height="7"/><rect class="window" style="--d:3.19" x="121" y="183" width="5" height="7"/><rect class="window" style="--d:0.85" x="143" y="183" width="5" height="7"/><rect class="window" style="--d:1.19" x="154" y="183" width="5" height="7"/><rect class="window" style="--d:2.98" x="205" y="94" width="5" height="7"/><rect class="window" style="--d:0.26" x="194" y="107" width="5" height="7"/><rect class="window" style="--d:0.75" x="205" y="120" width="5" height="7"/><rect class="window" style="--d:0.49" x="183" y="133" width="5" height="7"/><rect class="window" style="--d:0.47" x="205" y="133" width="5" height="7"/><rect class="window" style="--d:3.01" x="183" y="146" width="5" height="7"/><rect class="window" style="--d:3.01" x="194" y="146" width="5" height="7"/><rect class="window" style="--d:2.59" x="205" y="146" width="5" height="7"/><rect class="window" style="--d:0.79" x="205" y="172" width="5" height="7"/><rect class="window" style="--d:1.66" x="183" y="185" width="5" height="7"/><rect class="window" style="--d:0.81" x="194" y="185" width="5" height="7"/><rect class="window" style="--d:0.80" x="205" y="185" width="5" height="7"/><rect class="window" style="--d:0.40" x="240" y="162" width="5" height="7"/><rect class="window" style="--d:2.17" x="273" y="162" width="5" height="7"/><rect class="window" style="--d:0.07" x="229" y="175" width="5" height="7"/><rect class="window" style="--d:0.64" x="240" y="175" width="5" height="7"/><rect class="window" style="--d:1.92" x="251" y="175" width="5" height="7"/><rect class="window" style="--d:0.91" x="262" y="175" width="5" height="7"/><rect class="window" style="--d:0.18" x="240" y="188" width="5" height="7"/><rect class="window" style="--d:2.38" x="251" y="188" width="5" height="7"/><rect class="window" style="--d:1.69" x="262" y="188" width="5" height="7"/><rect class="window" style="--d:0.44" x="314" y="126" width="5" height="7"/><rect class="window" style="--d:3.04" x="325" y="126" width="5" height="7"/><rect class="window" style="--d:2.93" x="314" y="139" width="5" height="7"/><rect class="window" style="--d:3.24" x="325" y="139" width="5" height="7"/><rect class="window" style="--d:1.43" x="303" y="152" width="5" height="7"/><rect class="window" style="--d:3.00" x="325" y="152" width="5" height="7"/><rect class="window" style="--d:1.90" x="303" y="178" width="5" height="7"/><rect class="window" style="--d:2.50" x="325" y="178" width="5" height="7"/><rect class="window" style="--d:1.44" x="314" y="191" width="5" height="7"/><rect class="window" style="--d:3.38" x="368" y="150" width="5" height="7"/><rect class="window" style="--d:2.97" x="379" y="150" width="5" height="7"/><rect class="window" style="--d:0.68" x="390" y="150" width="5" height="7"/><rect class="window" style="--d:0.46" x="401" y="150" width="5" height="7"/><rect class="window" style="--d:2.62" x="368" y="163" width="5" height="7"/><rect class="window" style="--d:1.64" x="379" y="163" width="5" height="7"/><rect class="window" style="--d:1.77" x="368" y="176" width="5" height="7"/><rect class="window" style="--d:1.72" x="379" y="176" width="5" height="7"/><rect class="window" style="--d:1.23" x="390" y="176" width="5" height="7"/><rect class="window" style="--d:0.09" x="401" y="176" width="5" height="7"/><rect class="window" style="--d:0.69" x="368" y="189" width="5" height="7"/><rect class="window" style="--d:0.99" x="379" y="189" width="5" height="7"/><rect class="window" style="--d:1.46" x="401" y="189" width="5" height="7"/><rect class="window" style="--d:2.80" x="434" y="82" width="5" height="7"/><rect class="window" style="--d:3.09" x="445" y="82" width="5" height="7"/><rect class="window" style="--d:3.26" x="423" y="95" width="5" height="7"/><rect class="window" style="--d:2.04" x="445" y="95" width="5" height="7"/><rect class="window" style="--d:3.05" x="423" y="108" width="5" height="7"/><rect class="window" style="--d:3.22" x="434" y="134" width="5" height="7"/><rect class="window" style="--d:0.83" x="445" y="147" width="5" height="7"/><rect class="window" style="--d:1.44" x="434" y="160" width="5" height="7"/><rect class="window" style="--d:2.63" x="445" y="160" width="5" height="7"/><rect class="window" style="--d:3.31" x="434" y="186" width="5" height="7"/><rect class="window" style="--d:1.73" x="467" y="138" width="5" height="7"/><rect class="window" style="--d:0.58" x="500" y="138" width="5" height="7"/><rect class="window" style="--d:1.89" x="478" y="151" width="5" height="7"/><rect class="window" style="--d:0.26" x="500" y="151" width="5" height="7"/><rect class="window" style="--d:2.64" x="478" y="177" width="5" height="7"/><rect class="window" style="--d:1.49" x="489" y="177" width="5" height="7"/><rect class="window" style="--d:3.27" x="500" y="177" width="5" height="7"/><rect class="window" style="--d:2.25" x="511" y="177" width="5" height="7"/><rect class="window" style="--d:1.18" x="467" y="190" width="5" height="7"/><rect class="window" style="--d:2.45" x="511" y="190" width="5" height="7"/><rect class="window" style="--d:2.15" x="531" y="110" width="5" height="7"/><rect class="window" style="--d:3.01" x="542" y="110" width="5" height="7"/><rect class="window" style="--d:3.36" x="553" y="110" width="5" height="7"/><rect class="window" style="--d:3.32" x="553" y="123" width="5" height="7"/><rect class="window" style="--d:2.41" x="531" y="149" width="5" height="7"/><rect class="window" style="--d:3.25" x="542" y="149" width="5" height="7"/><rect class="window" style="--d:0.70" x="553" y="149" width="5" height="7"/><rect class="window" style="--d:0.35" x="542" y="162" width="5" height="7"/><rect class="window" style="--d:2.72" x="553" y="162" width="5" height="7"/><rect class="window" style="--d:2.42" x="531" y="175" width="5" height="7"/><rect class="window" style="--d:1.51" x="542" y="175" width="5" height="7"/><rect class="window" style="--d:1.92" x="553" y="175" width="5" height="7"/><rect class="window" style="--d:0.92" x="531" y="188" width="5" height="7"/><rect class="window" style="--d:1.48" x="542" y="188" width="5" height="7"/><rect class="window" style="--d:0.79" x="594" y="158" width="5" height="7"/><rect class="window" style="--d:2.79" x="605" y="158" width="5" height="7"/><rect class="window" style="--d:2.98" x="627" y="158" width="5" height="7"/><rect class="window" style="--d:0.00" x="605" y="171" width="5" height="7"/><rect class="window" style="--d:3.05" x="594" y="184" width="5" height="7"/><rect class="window" style="--d:2.38" x="627" y="184" width="5" height="7"/><rect class="window" style="--d:0.05" x="669" y="132" width="5" height="7"/><rect class="window" style="--d:2.01" x="647" y="145" width="5" height="7"/><rect class="window" style="--d:0.44" x="658" y="145" width="5" height="7"/><rect class="window" style="--d:3.25" x="647" y="158" width="5" height="7"/><rect class="window" style="--d:2.00" x="658" y="158" width="5" height="7"/><rect class="window" style="--d:2.39" x="669" y="158" width="5" height="7"/><rect class="window" style="--d:2.03" x="647" y="171" width="5" height="7"/><rect class="window" style="--d:0.76" x="647" y="184" width="5" height="7"/><rect class="window" style="--d:0.85" x="658" y="184" width="5" height="7"/><rect class="window" style="--d:2.14" x="697" y="168" width="5" height="7"/><rect class="window" style="--d:0.81" x="708" y="168" width="5" height="7"/><rect class="window" style="--d:0.18" x="719" y="168" width="5" height="7"/><rect class="window" style="--d:1.38" x="730" y="168" width="5" height="7"/><rect class="window" style="--d:2.24" x="697" y="181" width="5" height="7"/><rect class="window" style="--d:0.36" x="708" y="181" width="5" height="7"/><rect class="window" style="--d:1.70" x="719" y="181" width="5" height="7"/><rect class="window" style="--d:1.44" x="730" y="181" width="5" height="7"/><rect class="window" style="--d:2.69" x="697" y="194" width="5" height="7"/><rect class="window" style="--d:3.09" x="708" y="194" width="5" height="7"/><rect class="window" style="--d:0.65" x="719" y="194" width="5" height="7"/><rect class="window" style="--d:0.53" x="730" y="194" width="5" height="7"/><rect class="window" style="--d:3.25" x="1052" y="162" width="5" height="7"/><rect class="window" style="--d:2.96" x="1063" y="175" width="5" height="7"/><rect class="window" style="--d:0.94" x="1041" y="188" width="5" height="7"/><rect class="window" style="--d:0.48" x="1102" y="116" width="5" height="7"/><rect class="window" style="--d:1.59" x="1113" y="142" width="5" height="7"/><rect class="window" style="--d:2.48" x="1091" y="155" width="5" height="7"/><rect class="window" style="--d:1.32" x="1113" y="155" width="5" height="7"/><rect class="window" style="--d:3.28" x="1091" y="168" width="5" height="7"/><rect class="window" style="--d:3.27" x="1102" y="168" width="5" height="7"/><rect class="window" style="--d:2.05" x="1113" y="168" width="5" height="7"/><rect class="window" style="--d:0.58" x="1091" y="181" width="5" height="7"/><rect class="window" style="--d:2.20" x="1113" y="181" width="5" height="7"/><rect class="window" style="--d:1.32" x="1102" y="194" width="5" height="7"/><rect class="window" style="--d:0.43" x="1148" y="159" width="5" height="7"/><rect class="window" style="--d:2.96" x="1181" y="159" width="5" height="7"/><rect class="window" style="--d:1.08" x="1148" y="172" width="5" height="7"/><rect class="window" style="--d:2.71" x="1170" y="172" width="5" height="7"/><rect class="window" style="--d:0.70" x="1137" y="185" width="5" height="7"/><rect class="window" style="--d:1.45" x="1148" y="185" width="5" height="7"/><rect class="window" style="--d:2.56" x="1181" y="185" width="5" height="7"/><rect class="window" style="--d:2.77" x="1214" y="72" width="5" height="7"/><rect class="window" style="--d:2.96" x="1203" y="98" width="5" height="7"/><rect class="window" style="--d:1.69" x="1214" y="98" width="5" height="7"/><rect class="window" style="--d:2.79" x="1225" y="98" width="5" height="7"/><rect class="window" style="--d:2.59" x="1203" y="111" width="5" height="7"/><rect class="window" style="--d:2.35" x="1214" y="111" width="5" height="7"/><rect class="window" style="--d:1.10" x="1203" y="124" width="5" height="7"/><rect class="window" style="--d:0.55" x="1214" y="124" width="5" height="7"/><rect class="window" style="--d:2.24" x="1225" y="124" width="5" height="7"/><rect class="window" style="--d:1.59" x="1203" y="137" width="5" height="7"/><rect class="window" style="--d:2.82" x="1214" y="137" width="5" height="7"/><rect class="window" style="--d:2.76" x="1203" y="163" width="5" height="7"/><rect class="window" style="--d:2.90" x="1214" y="163" width="5" height="7"/><rect class="window" style="--d:2.77" x="1225" y="163" width="5" height="7"/><rect class="window" style="--d:1.56" x="1214" y="176" width="5" height="7"/><rect class="window" style="--d:2.55" x="1203" y="189" width="5" height="7"/><rect class="window" style="--d:2.62" x="1269" y="130" width="5" height="7"/><rect class="window" style="--d:1.88" x="1258" y="143" width="5" height="7"/><rect class="window" style="--d:1.93" x="1269" y="143" width="5" height="7"/><rect class="window" style="--d:1.95" x="1247" y="156" width="5" height="7"/><rect class="window" style="--d:1.94" x="1258" y="156" width="5" height="7"/><rect class="window" style="--d:2.97" x="1269" y="169" width="5" height="7"/><rect class="window" style="--d:1.32" x="1280" y="169" width="5" height="7"/><rect class="window" style="--d:1.37" x="1307" y="102" width="5" height="7"/><rect class="window" style="--d:0.93" x="1307" y="115" width="5" height="7"/><rect class="window" style="--d:1.97" x="1307" y="141" width="5" height="7"/><rect class="window" style="--d:2.67" x="1318" y="141" width="5" height="7"/><rect class="window" style="--d:2.33" x="1307" y="154" width="5" height="7"/><rect class="window" style="--d:2.50" x="1329" y="154" width="5" height="7"/><rect class="window" style="--d:1.97" x="1307" y="167" width="5" height="7"/><rect class="window" style="--d:0.99" x="1318" y="167" width="5" height="7"/><rect class="window" style="--d:0.13" x="1329" y="167" width="5" height="7"/><rect class="window" style="--d:3.06" x="1329" y="180" width="5" height="7"/><rect class="window" style="--d:1.86" x="1307" y="193" width="5" height="7"/><rect class="window" style="--d:2.64" x="1329" y="193" width="5" height="7"/><rect class="window" style="--d:2.32" x="1366" y="152" width="5" height="7"/><rect class="window" style="--d:3.23" x="1377" y="152" width="5" height="7"/><rect class="window" style="--d:1.75" x="1366" y="165" width="5" height="7"/><rect class="window" style="--d:2.35" x="1377" y="165" width="5" height="7"/><rect class="window" style="--d:0.15" x="1388" y="165" width="5" height="7"/><rect class="window" style="--d:3.34" x="1355" y="178" width="5" height="7"/><rect class="window" style="--d:2.31" x="1366" y="178" width="5" height="7"/><rect class="window" style="--d:0.74" x="1377" y="178" width="5" height="7"/><rect class="window" style="--d:1.93" x="1388" y="178" width="5" height="7"/><rect class="window" style="--d:2.22" x="1377" y="191" width="5" height="7"/><rect class="window" style="--d:1.05" x="1388" y="191" width="5" height="7"/><rect class="window" style="--d:3.19" x="1409" y="122" width="5" height="7"/><rect class="window" style="--d:2.12" x="1420" y="122" width="5" height="7"/><rect class="window" style="--d:2.65" x="1420" y="148" width="5" height="7"/><rect class="window" style="--d:0.29" x="1431" y="148" width="5" height="7"/><rect class="window" style="--d:1.44" x="1420" y="161" width="5" height="7"/><rect class="window" style="--d:1.71" x="1420" y="187" width="5" height="7"/><rect class="window" style="--d:1.47" x="1431" y="187" width="5" height="7"/>
+        <g transform="translate(870 214) scale(1.12)"><path class="dark" d="M0-168L3-126C6-110 10-104 17-97H-17C-10-104-6-110-3-126ZM-26-97H26C32-82 48-72 74-69H-74C-48-72-32-82-26-97ZM-50-69H50C58-50 84-38 126-35H-126C-84-38-58-50-50-69ZM-96-35H96V10H-96Z"/>
+          <path class="gold-line palace-lights" pathLength="1" d="M-126-35C-84-38-58-50-50-69M-74-69C-48-72-32-82-26-97M-17-97C-10-104-6-110-3-126L0-168 3-126C6-110 10-104 17-97M26-97C32-82 48-72 74-69M50-69C58-50 84-38 126-35"/>
+          <path class="gold" opacity=".85" d="M-72-24h12V2h-12zM-42-24h12V2h-12zM-11-27H11V2H-11zM30-24h12V2H30zM60-24h12V2H60z"/></g>
+        <path class="dark" d="M0 208h1440v30H0z"/>
+        <g class="drive"><svg x="0" y="158" width="92" height="56" viewBox="0 0 92 56" overflow="visible">
+              <defs><linearGradient id="tukBeam"><stop offset="0" stop-color="#FFE0A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></linearGradient></defs>
+              <path class="beam" d="M84 29L150 16V54z"/>
+              <path class="gold" d="M6 8h42l5 6H2zM5 29h44l-3 13H9z"/>
+              <path class="line" d="M9 14v15M27 14v15M46 14v15M47 38h12M58 38h13l7-11h4M78 27l5 18M66 20c-3 6-3 11-2 16h7M67 23l11 5"/>
+              <circle class="white" cx="68" cy="13" r="4.600"/>
+              <g class="wheel"><circle cx="26" cy="45" r="8.500"/><path d="M26 36.500v17M17.500 45h17"/></g>
+              <g class="wheel"><circle cx="60" cy="46.500" r="7"/><path d="M60 39.500v14M53 46.500h14"/></g>
+              <g class="wheel"><circle cx="83" cy="46.500" r="7"/><path d="M83 39.500v14M76 46.500h14"/></g>
+            </svg></g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========== WELCOME ========== -->
+    <section class="welcome-in">
+      <div class="wrap welcome-in-grid">
+        <div class="reveal">
+          <h2>The river by day, <strong>the city lights by night</strong></h2>
+          <p class="welcome-in-text">Our pool, restaurant and bar are on the roof. The Riverside and the Night Market are a 5-minute walk, the Royal Palace is 10 minutes by tuk-tuk, and the elevator carries your bag.</p>
+          <div class="chat-row">
+            <p>Ask our reception, 24 hours a day</p>
+            <a href="https://wa.me/85586911284" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+            <a href="https://t.me/onederzhostel" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram" aria-hidden="true"></i>Telegram</a>
+            <a href="https://m.me/onederzpp" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-messenger" aria-hidden="true"></i>Messenger</a>
+          </div>
+        </div>
+        <div class="welcome-photos reveal">
+          <button type="button" data-photo="0" aria-label="Open photo 1"><img src="phnom-penh-img/rooftop-swimming-pool.webp" alt="" loading="lazy"></button>
+          <button type="button" data-photo="1" aria-label="Open photo 2"><img src="phnom-penh-img/DSC04783.webp" alt="" loading="lazy"></button>
+          <button type="button" data-photo="2" aria-label="Open photo 3"><img src="phnom-penh-img/1A1A2002.webp" alt="" loading="lazy"></button>
+          <button type="button" class="btn btn-sm all-photos" data-photo="0">See all 54 photos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ROOMS: behind every door is a room ========== -->
+    <section class="doors" id="accommodation">
+      <div class="wrap">
+        <div class="doors-head reveal">
+          <h2>Open a door, <strong>find your room</strong></h2>
+          <div class="door-filter" role="group" aria-label="Type of room">
+            <button type="button" data-show="all" aria-pressed="true">All</button>
+            <button type="button" data-show="private" aria-pressed="false">Private</button>
+            <button type="button" data-show="dormitory" aria-pressed="false">Dorm</button>
+          </div>
+        </div>
+        <ul class="door-list">
+          <li data-type="private">
+            <button type="button" class="door" data-room="0">
+              <span class="door-frame"><img src="room-img/1A1A1785-Edit.webp" alt="" loading="lazy"><span class="door-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 19v-5.500a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2V19M2.500 16.500h19M4.500 11.500V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v4.500M7 11.500V10c0-.6.4-1 1-1h2.500c.6 0 1 .4 1 1v1.500M12.500 11.500V10c0-.6.4-1 1-1H16c.6 0 1 .4 1 1v1.500"/></svg></span></span>
+              <span class="door-info"><b>Budget Double (Annex Building)</b><span>2 guests, double bed</span><u>Look inside</u></span>
+            </button>
+          </li>
+          <li data-type="private">
+            <button type="button" class="door" data-room="1">
+              <span class="door-frame"><img src="room-img/1A1A2109-Edit.webp" alt="" loading="lazy"><span class="door-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 19v-5.500a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2V19M2.500 16.500h19M4.500 11.500V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v4.500M7 11.500V10c0-.6.4-1 1-1h2.500c.6 0 1 .4 1 1v1.500M12.500 11.500V10c0-.6.4-1 1-1H16c.6 0 1 .4 1 1v1.500"/></svg></span></span>
+              <span class="door-info"><b>Standard Double (Main Building)</b><span>2 guests, double bed</span><u>Look inside</u></span>
+            </button>
+          </li>
+          <li data-type="private">
+            <button type="button" class="door" data-room="2">
+              <span class="door-frame"><img src="room-img/1A1A1679-Edit.webp" alt="" loading="lazy"><span class="door-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 19v-5.500a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2V19M2.500 16.500h19M4.500 11.500V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v4.500M7 11.500V10c0-.6.4-1 1-1h2.500c.6 0 1 .4 1 1v1.500M12.500 11.500V10c0-.6.4-1 1-1H16c.6 0 1 .4 1 1v1.500"/></svg></span></span>
+              <span class="door-info"><b>Standard Twin (Main Building)</b><span>2 guests, 2 single beds</span><u>Look inside</u></span>
+            </button>
+          </li>
+          <li data-type="private">
+            <button type="button" class="door" data-room="3">
+              <span class="door-frame"><img src="room-img/1A1A2196-Edit.webp" alt="" loading="lazy"><span class="door-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 19v-5.500a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2V19M2.500 16.500h19M4.500 11.500V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v4.500M7 11.500V10c0-.6.4-1 1-1h2.500c.6 0 1 .4 1 1v1.500M12.500 11.500V10c0-.6.4-1 1-1H16c.6 0 1 .4 1 1v1.500"/></svg></span></span>
+              <span class="door-info"><b>Triple Room (Main Building)</b><span>3 guests, double bed + single bed</span><u>Look inside</u></span>
+            </button>
+          </li>
+          <li data-type="dormitory">
+            <button type="button" class="door" data-room="4">
+              <span class="door-frame"><img src="room-img/1A1A2161-Edit.webp" alt="" loading="lazy"><span class="door-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 8.500h18M3 18h18M6 8.500V6.800c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8v1.700M6 18v-1.700c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8V18"/></svg></span></span>
+              <span class="door-info"><b>4 Bed Dormitory (Main Building)</b><span>4 beds, mixed or female only</span><u>Look inside</u></span>
+            </button>
+          </li>
+          <li data-type="dormitory">
+            <button type="button" class="door" data-room="5">
+              <span class="door-frame"><img src="room-img/1A1A1726-Edit.webp" alt="" loading="lazy"><span class="door-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 8.500h18M3 18h18M6 8.500V6.800c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8v1.700M6 18v-1.700c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8V18"/></svg></span></span>
+              <span class="door-info"><b>6 Bed Dormitory (Main Building)</b><span>6 beds, mixed or female only</span><u>Look inside</u></span>
+            </button>
+          </li>
+          <li data-type="dormitory">
+            <button type="button" class="door" data-room="6">
+              <span class="door-frame"><img src="room-img/DSC04916.webp" alt="" loading="lazy"><span class="door-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 8.500h18M3 18h18M6 8.500V6.800c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8v1.700M6 18v-1.700c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8V18"/></svg></span></span>
+              <span class="door-info"><b>10 Bed Dormitory (Main Building)</b><span>10 beds, mixed</span><u>Look inside</u></span>
+            </button>
+          </li>
+          <li data-type="dormitory">
+            <button type="button" class="door" data-room="7">
+              <span class="door-frame"><img src="room-img/DSC04916.webp" alt="" loading="lazy"><span class="door-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 8.500h18M3 18h18M6 8.500V6.800c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8v1.700M6 18v-1.700c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8V18"/></svg></span></span>
+              <span class="door-info"><b>18 Bed Dormitory (Main Building)</b><span>18 beds, mixed</span><u>Look inside</u></span>
+            </button>
+          </li>
+          <li data-type="dormitory">
+            <button type="button" class="door" data-room="8">
+              <span class="door-frame"><img src="room-img/12-bed-dorm.webp" alt="" loading="lazy"><span class="door-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 8.500h18M3 18h18M6 8.500V6.800c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8v1.700M6 18v-1.700c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8V18"/></svg></span></span>
+              <span class="door-info"><b>12 Bed Dormitory (Annex Building)</b><span>12 beds, mixed or female only</span><u>Look inside</u></span>
+            </button>
+          </li>
+          <li data-type="dormitory">
+            <button type="button" class="door" data-room="9">
+              <span class="door-frame"><img src="room-img/12-bed-dorm.webp" alt="" loading="lazy"><span class="door-leaf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 8.500h18M3 18h18M6 8.500V6.800c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8v1.700M6 18v-1.700c0-.5.4-.8.8-.8h3.400c.5 0 .8.4.8.8V18"/></svg></span></span>
+              <span class="door-info"><b>18 Bed Dormitory (Annex Building)</b><span>18 beds, mixed</span><u>Look inside</u></span>
+            </button>
+          </li>
+        </ul>
+        <div class="in-every reveal">
+        <div>
+          <h3>In every dorm</h3>
+          <ul>
+            <li><b>Private pod-style bunks</b>: reading lamp, charging socket, and shelf</li>
+            <li><b>Hotel-quality bedding</b>: soft mattress, blanket and pillow</li>
+            <li><b>Air conditioning</b>: bathrooms are outside the room, so you sleep in quiet</li>
+            <li><b>Big secure lockers</b> (40×50×80cm) with provided padlocks, 2 keys at check-in</li>
+          </ul>
+        </div>
+        <div>
+          <h3>In every private room</h3>
+          <ul>
+            <li>Air conditioning and TV</li>
+            <li><b>In-room amenities</b>: electric kettle with coffee/tea set, hair dryer, complimentary water bottles</li>
+            <li><b>Private bathroom</b> with smart partition between shower and toilet</li>
+            <li><b>Digital safe box</b>, free Wi-Fi and towels</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FACILITIES: keys on the board behind reception ========== -->
+    <section class="keys" id="facility">
+      <div class="wrap">
+        <h2 class="reveal">We have <strong>the key for that</strong></h2>
+        <ul class="key-board">
+          <li class="key" style="--i:0"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M3 16h18M21 19v-5a3 3 0 0 0-3-3H3M6.500 11V9.500a1 1 0 0 1 1-1H10a1 1 0 0 1 1 1V11"/></svg><b>Dormitory</b><small>1–18 guests</small></span></span></li>
+          <li class="key" style="--i:1"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3.500 21h17M14.500 12v1.500"/></svg><b>Private Room</b><small>1–3 guests</small></span></span></li>
+          <li class="key" style="--i:2"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c1.500-1.300 3-1.300 4.500 0s3 1.300 4.500 0 3-1.300 4.500 0 3 1.300 4.500 0M3 21c1.500-1.300 3-1.300 4.500 0s3 1.300 4.500 0 3-1.300 4.500 0 3 1.300 4.500 0M8 14V5.500a2 2 0 0 1 4 0M15 14V5.500a2 2 0 0 1 4 0M8 8h7M8 11.500h7"/></svg><b>Rooftop Pool</b><small>7am–10pm</small></span></span></li>
+          <li class="key" style="--i:3"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7h-2.500V7c0-2.500 1-4 2.500-4z"/></svg><b>Restaurant &amp; Bar</b><small>Daily</small></span></span></li>
+          <li class="key" style="--i:4"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V7.500A2.500 2.500 0 0 1 7.500 5h9A2.500 2.500 0 0 1 19 7.500V11M12 5v8M3 11.500a1.800 1.800 0 0 1 3.500 0V14h11v-2.500a1.800 1.800 0 0 1 3.500 0V18H3zM5 18v2M19 18v2"/></svg><b>Common Areas</b><small>Social</small></span></span></li>
+          <li class="key" style="--i:5"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM12 3v18M7 10.500L8.500 8.500 10 10.500M14 12.500l1.500 2 1.500-2"/></svg><b>Elevator Access</b><small>Elevator available</small></span></span></li>
+          <li class="key" style="--i:6"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.500h18M4.500 16a7.500 7.500 0 0 1 15 0zM12 8.500V6M10 6h4"/></svg><b>24h Reception</b><small>Open</small></span></span></li>
+          <li class="key" style="--i:7"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L3.500 7v13L9 18l6 2 5.500-2V5L15 7zM9 5v13M15 7v13"/></svg><b>City Tours</b><small>Group &amp; Private</small></span></span></li>
+          <li class="key" style="--i:8"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l5 1.500-1 5A3 3 0 0 1 3.500 9zM5.500 12L4 17.500M2 17l4 1.200M19 4l-5 1.500 1 5A3 3 0 0 0 20.500 9zM18.500 12l1.500 5.500M22 17l-4 1.200M12 2v1.500"/></svg><b>Events</b><small>Themed</small></span></span></li>
+          <li class="key" style="--i:9"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 7h9A5.500 5.500 0 0 1 22 12.500c0 2.500-1 5-2.800 5-1.700 0-2.200-2.500-4.200-2.500H9c-2 0-2.500 2.500-4.200 2.500-1.800 0-2.800-2.500-2.800-5A5.500 5.500 0 0 1 7.500 7zM8 9.500v3M6.500 11h3M15 12.200v.1M17.500 10v.1"/></svg><b>Game Nights</b><small>Weekly</small></span></span></li>
+          <li class="key" style="--i:10"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 3.500L3 6.500l2 4.500 2-1v10.500h10V10l2 1 2-4.500-5.500-3a3.500 3.500 0 0 1-7 0z"/></svg><b>Laundry</b><small>$1.50/kg</small></span></span></li>
+          <li class="key" style="--i:11"><span class="key-hang"><span class="key-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500a14 14 0 0 1 19 0M5.700 13a9.300 9.300 0 0 1 12.600 0M8.900 16.300a4.700 4.700 0 0 1 6.200 0M12 19.500v.1"/></svg><b>Free Wi-Fi</b><small>Fast</small></span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== FOOD: the menu opens on the table ========== -->
+    <section class="eat" id="dining">
+      <img class="eat-table" src="phnom-penh-img/1A1A1814.webp" alt="" loading="lazy">
+      <div class="wrap eat-stage">
+        <div class="eat-card">
+          <div class="eat-flap">
+            <div class="eat-cover" aria-hidden="true"><img src="../mobile-image/logo-white.webp" alt=""><span>Menu</span></div>
+            <div class="eat-page eat-about">
+              <p class="kicker">Rooftop restaurant and bar</p>
+              <h2>Traveler’s Rest</h2>
+              <p>Asian and Western food on the roof, above the city. Come for breakfast, stay for the lights, and share a table with travellers from all over the world.</p>
+            </div>
+          </div>
+          <div class="eat-page eat-list">
+            <h3>On the menu</h3>
+            <ul>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M19 5l-1.700 1.700M6.700 17.300L5 19"/></svg>Breakfast</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10.500h1.500a2.500 2.500 0 0 1 0 5H17M8 6c0-1.500 1-1.500 1-3M12 6c0-1.500 1-1.500 1-3"/></svg>Specialty coffee</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11a3.500 3.500 0 0 1 .5-7h11a3.500 3.500 0 0 1 .5 7v9H6zM9.500 8v.1M12 10.500v.1M14.500 8v.1"/></svg>Fresh bakery</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-8 8.500zM12 13.500V20M8 20.500h8M6.500 7.700h11M15 5l2-3"/></svg>Signature cocktails</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v12.500H5zM16 10.500h2a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-2M5 8a2.500 2.500 0 0 1 2-4 4 4 0 0 1 6.500-.5A2.800 2.800 0 0 1 16 8M8.500 11.500v6M12.500 11.500v6"/></svg>Local &amp; imported beers</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 3h9l.5 6a5 5 0 0 1-10 0zM12 14v6.500M8 20.500h8M7 8.500h10"/></svg>Wine selection</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.500 14h-9zM6.500 11.500h11M13 7l1.500-4.500H18"/></svg>Fresh juices</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.500h4V8c2 1 2.500 2.500 2.500 4.500v9h-9v-9C7.500 10.500 8 9 10 8zM7.500 13.500h9M7.500 18h9"/></svg>Soft drinks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== NOTICE BOARD ========== -->
+    <section class="board" id="exp-content">
+      <div class="wrap">
+        <div class="board-head reveal">
+          <h2>Up on <strong>the roof</strong></h2>
+          <p>Where our guests spend their days and nights in the capital.</p>
+        </div>
+        <ul class="board-list" style="--cols:4">
+          <li style="--i:0"><button type="button" class="note"><img src="phnom-penh-img/DSC04785.webp" alt="" loading="lazy"><span>Rooftop bar</span></button></li>
+          <li style="--i:1"><button type="button" class="note"><img src="phnom-penh-img/ABL3210.webp" alt="" loading="lazy"><span>Rooftop pool</span></button></li>
+          <li style="--i:2"><button type="button" class="note"><img src="phnom-penh-img/1A1A1634.webp" alt="" loading="lazy"><span>Table with a river view</span></button></li>
+          <li style="--i:3"><button type="button" class="note"><img src="phnom-penh-img/1A1A1818.webp" alt="" loading="lazy"><span>Evenings under the lights</span></button></li>
+          <li style="--i:4"><button type="button" class="note"><img src="phnom-penh-img/1A1A2050.webp" alt="" loading="lazy"><span>Lounge with TV</span></button></li>
+          <li style="--i:5"><button type="button" class="note"><img src="phnom-penh-img/1A1A2021.webp" alt="" loading="lazy"><span>Reception and cafe</span></button></li>
+          <li style="--i:6"><button type="button" class="note"><img src="phnom-penh-img/1A1A1842.webp" alt="" loading="lazy"><span>Night Market from above</span></button></li>
+          <li style="--i:7"><button type="button" class="note"><img src="phnom-penh-img/1A1A1587.webp" alt="" loading="lazy"><span>Seats by the pool</span></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== GETTING HERE: signpost, map and directions ========== -->
+    <section class="place" id="location">
+      <div class="wrap">
+        <h2 class="reveal">A short walk from <strong>the Riverside</strong></h2>
+        <div class="place-grid">
+          <ul class="sign">
+            <li style="--i:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4.500m-1.800 0a1.800 1.800 0 1 0 3.600 0 1.800 1.800 0 1 0-3.600 0M12.500 8.500L11 14l3.500 3 1 4.500M11 14l-1 3.500-2.500 4M12.500 8.500L9 10l-1 3M12.500 8.500l2 3 2.500 1"/></svg><b>Riverside</b><span>5&#8288;-&#8288;min walk</span></li>
+            <li style="--i:1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4.500m-1.800 0a1.800 1.800 0 1 0 3.600 0 1.800 1.800 0 1 0-3.600 0M12.500 8.500L11 14l3.500 3 1 4.500M11 14l-1 3.500-2.500 4M12.500 8.500L9 10l-1 3M12.500 8.500l2 3 2.500 1"/></svg><b>Central Market</b><span>20&#8288;-&#8288;min walk</span></li>
+            <li style="--i:2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4.500m-1.800 0a1.800 1.800 0 1 0 3.600 0 1.800 1.800 0 1 0-3.600 0M12.500 8.500L11 14l3.500 3 1 4.500M11 14l-1 3.500-2.500 4M12.500 8.500L9 10l-1 3M12.500 8.500l2 3 2.500 1"/></svg><b>Wat Phnom</b><span>10&#8288;-&#8288;min walk</span></li>
+            <li style="--i:3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3.500l3-1L8.500 7H15l3 4.500 3 1V16h-2M15 16H9M5 16H3M12 7v4.500M6 11.500h12M7 16.500m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M17 16.500m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><b>Royal Palace</b><span>10&#8288;-&#8288;min tuk-tuk</span></li>
+            <li style="--i:4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4.500m-1.800 0a1.800 1.800 0 1 0 3.600 0 1.800 1.800 0 1 0-3.600 0M12.500 8.500L11 14l3.500 3 1 4.500M11 14l-1 3.500-2.500 4M12.500 8.500L9 10l-1 3M12.500 8.500l2 3 2.500 1"/></svg><b>Phnom Penh Night Market</b><span>5&#8288;-&#8288;min walk</span></li>
+            <li style="--i:5"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3.500l3-1L8.500 7H15l3 4.500 3 1V16h-2M15 16H9M5 16H3M12 7v4.500M6 11.500h12M7 16.500m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M17 16.500m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><b>National Museum</b><span>5&#8288;-&#8288;min tuk-tuk</span></li>
+            <li style="--i:6"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3.500l3-1L8.500 7H15l3 4.500 3 1V16h-2M15 16H9M5 16H3M12 7v4.500M6 11.500h12M7 16.500m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M17 16.500m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><b>Techo Airport (KTI)</b><span>45–60&#8288;-&#8288;min drive</span></li>
+          </ul>
+          <div>
+            <div class="place-map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.703577638318!2d104.92577437578252!3d11.573094743992696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514f750d2953%3A0x568ada297f4e317!2sOnederz%20Phnom%20Penh!5e0!3m2!1sen!2skh!4v1759124721670!5m2!1sen!2skh" title="Map of Onederz Phnom Penh" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+            <div class="ways">
+              <details open><summary>From Phnom Penh airport (Techo International, KTI)</summary><div><p><strong>By tuk-tuk or taxi:</strong> About 45 minutes to 1 hour, depending on traffic. Send us a message and we will tell you today’s price.</p></div></details>
+              <details><summary>From the Bus Station</summary><div><p><strong>By Tuk-Tuk:</strong> Most buses arrive at the city edge. Short tuk-tuk ride to Onederz, approx. $2–$4 USD.</p></div></details>
+            </div>
+            <div class="ask">
+              <button type="button" class="btn btn-navy driver-btn">Show this to your driver</button>
+              <p><a href="mailto:onederzpp@gmail.com">onederzpp<wbr>@gmail.com</a>
+              <a href="tel:+85586911284">+855 86 911 284</a>
+              <a href="tel:+85523982822">+855 23 982 822</a></p>
+              <div class="chat-row" style="grid-column: 1 / -1"><a href="https://wa.me/85586911284" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+              <a href="https://t.me/onederzhostel" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram" aria-hidden="true"></i>Telegram</a>
+              <a href="https://m.me/onederzpp" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-messenger" aria-hidden="true"></i>Messenger</a>
+              <a href="https://www.facebook.com/onederzpp" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f" aria-hidden="true"></i>Facebook</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BOOK DIRECT: travel ticket, with this hotel already on it ========== -->
+    <section class="book" id="booking">
+      <div class="wrap">
+        <div class="pass reveal">
+          <div class="pass-main">
+            <p class="kicker">Book direct</p>
+            <h2>Best rate when you <strong>book with us</strong></h2>
+            <p class="pass-lead">Pick your dates. You&rsquo;ll go straight to our secure booking page for Phnom Penh.</p>
+            <form class="book-form is-dates" id="mainBooking" data-booking novalidate>
+              <input type="hidden" name="where" value="phnom-penh">
+              <div class="book-dates">
+              <div class="book-field">
+            <label for="bookIn" id="bookInLabel">Check in</label>
+            <button type="button" class="pick" id="bookIn" data-pick="checkin" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="bookInLabel bookIn">
+              <i class="far fa-calendar pick-cal" aria-hidden="true"></i>
+              <span class="pick-value is-empty">Add date</span>
+            </button>
+            <input type="hidden" name="checkin">
+          </div>
+              <div class="book-field">
+            <label for="bookOut" id="bookOutLabel">Check out</label>
+            <button type="button" class="pick" id="bookOut" data-pick="checkout" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="bookOutLabel bookOut">
+              <i class="far fa-calendar pick-cal" aria-hidden="true"></i>
+              <span class="pick-value is-empty">Add date</span>
+            </button>
+            <input type="hidden" name="checkout">
+          </div>
+              </div>
+              <button type="submit" class="btn btn-gold book-submit">See prices &amp; book <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+              <p class="ticket-error" role="alert"></p>
+            </form>
+          </div>
+          <div class="pass-stub" aria-hidden="true">
+            <div class="pass-photo"><img src="phnom-penh-img/rooftop-swimming-pool.webp" alt="" loading="lazy"></div>
+            <span class="pass-stamp"><b>Ready</b>to go</span>
+            <div class="pass-info">
+              <small>Your next stay</small>
+              <b class="pass-name">Phnom Penh</b>
+              <span class="pass-dates">Pick your dates</span>
+              <span class="pass-bars"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER: a night trip past all six hotels, with every hotel's contact under it ========== -->
+  <footer class="footer" id="contact">
+    <div class="footer-sky">
+      <div class="wrap footer-top">
+        <h2>Where to <strong>next?</strong></h2>
+        <div class="footer-book">
+          <p>Reservations for all locations</p>
+          <a href="mailto:onederzreservation@gmail.com">onederzreservation@gmail.com</a>
+          <a href="tel:+855972117100">+855 97 211 7100</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://web.facebook.com/onederz" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/onederzhostels" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- The road, the sea and the tuk-tuk that becomes a boat -->
+      <div class="wrap trip" aria-hidden="true">
+        <div class="trip-map">
+          <span class="trip-sea"></span>
+          <a href="../siem-reap/" class="trip-stop" tabindex="-1"><svg><use href="#place-siem-reap"/></svg></a>
+          <a href="../phnom-penh/" class="trip-stop" tabindex="-1"><svg><use href="#place-phnom-penh"/></svg></a>
+          <a href="../kampot/" class="trip-stop" tabindex="-1"><svg><use href="#place-kampot"/></svg></a>
+          <a href="../sihanoukville/" class="trip-stop" tabindex="-1"><svg><use href="#place-sihanoukville"/></svg></a>
+          <a href="../koh-rong-sanloem/" class="trip-stop" tabindex="-1"><svg><use href="#place-koh-rong-sanloem"/></svg></a>
+          <a href="../koh-rong/" class="trip-stop" tabindex="-1"><svg><use href="#place-koh-rong"/></svg></a>
+          <div class="ride">
+            <svg class="ride-tuk" viewBox="0 0 92 56">
+              <defs><linearGradient id="rideBeam"><stop offset="0" stop-color="#FFE0A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></linearGradient></defs>
+              <path class="beam" d="M84 29L150 16V54z"/>
+              <path class="gold" d="M6 8h42l5 6H2zM5 29h44l-3 13H9z"/>
+              <path class="line" d="M9 14v15M27 14v15M46 14v15M47 38h12M58 38h13l7-11h4M78 27l5 18M66 20c-3 6-3 11-2 16h7M67 23l11 5"/>
+              <circle class="white" cx="68" cy="13" r="4.600"/>
+              <g class="wheel"><circle cx="26" cy="45" r="8.500"/><path d="M26 36.500v17M17.500 45h17"/></g>
+              <g class="wheel"><circle cx="60" cy="46.500" r="7"/><path d="M60 39.500v14M53 46.500h14"/></g>
+              <g class="wheel"><circle cx="83" cy="46.500" r="7"/><path d="M83 39.500v14M76 46.500h14"/></g>
+            </svg>
+            <svg class="ride-boat" viewBox="0 0 92 56">
+              <path class="beam" d="M66 22L140 10V48z"/>
+              <path class="white" d="M22 20h42v14H22z"/>
+              <path class="gold" d="M17 14h52v6H17zM2 33h88L76 52H14z"/>
+              <path class="line" d="M12 33V6M12 7l-10 3.500L12 14"/>
+              <path class="window" d="M27 24h7v6h-7zM39 24h7v6h-7zM51 24h7v6h-7z"/>
+            </svg>
+          </div>
+          <span class="trip-wave"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-ground">
+      <div class="wrap">
+        <div class="footer-hostels">
+        <div class="fh">
+          <a href="../siem-reap/" class="fh-name">Siem Reap</a>
+          <a href="mailto:onederzsiemreap@gmail.com">onederzsiemreap<wbr>@gmail.com</a>
+          <a href="tel:+855972117100">+855 97 211 7100</a>
+        </div>
+        <div class="fh">
+          <a href="../phnom-penh/" class="fh-name">Phnom Penh</a>
+          <a href="mailto:onederzpp@gmail.com">onederzpp<wbr>@gmail.com</a>
+          <a href="tel:+85586911284">+855 86 911 284</a>
+        </div>
+        <div class="fh">
+          <a href="../kampot/" class="fh-name">Kampot</a>
+          <a href="mailto:onederzkampot@gmail.com">onederzkampot<wbr>@gmail.com</a>
+          <a href="tel:+85598309551">+855 98 309 551</a>
+        </div>
+        <div class="fh">
+          <a href="../sihanoukville/" class="fh-name">Sihanoukville</a>
+          <a href="mailto:onederzshv@gmail.com">onederzshv<wbr>@gmail.com</a>
+          <a href="tel:+855963390005">+855 96 339 0005</a>
+        </div>
+        <div class="fh">
+          <a href="../koh-rong-sanloem/" class="fh-name">Koh Rong Sanloem</a>
+          <a href="mailto:onederzkohrongsanloem@gmail.com">onederzkohrongsanloem<wbr>@gmail.com</a>
+          <a href="tel:+85590200400">+855 90 200 400</a>
+        </div>
+        <div class="fh">
+          <a href="../koh-rong/" class="fh-name">Koh Rong</a>
+          <a href="mailto:onederzkohrong@gmail.com">onederzkohrong<wbr>@gmail.com</a>
+          <a href="tel:+855762200400">+855 76 220 0400</a>
+        </div>
+        </div>
+        <div class="footer-bottom">
+          <img src="../mobile-image/logo-white.webp" alt="Onederz" class="footer-logo">
+          <p>&copy; <span id="year">2026</span> Onederz. All rights reserved.</p>
+          <a href="../who-we-are/">Who We Are</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+
+  <!-- ========== POP-UPS ========== -->
+  <dialog class="sheet room-sheet" aria-label="Room details">
+    <div class="room-sheet-in">
+      <div class="room-photos">
+        <button type="button" class="sheet-btn sheet-prev" aria-label="Photo before"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+        <button type="button" class="sheet-btn sheet-next" aria-label="Next photo"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+        <span class="sheet-count"></span>
+      </div>
+      <div class="room-about">
+        <h3></h3>
+        <p class="room-sum"></p>
+        <ul></ul>
+        <a href="#heroBooking" class="btn btn-navy">Check dates and prices</a>
+      </div>
+    </div>
+    <button type="button" class="sheet-btn sheet-close" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+  </dialog>
+
+  <dialog class="sheet look-sheet" aria-label="Photos">
+    <figure><img src="phnom-penh-img/rooftop-swimming-pool.webp" alt="" loading="lazy"><figcaption></figcaption></figure>
+    <button type="button" class="sheet-btn sheet-prev" aria-label="Photo before"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+    <button type="button" class="sheet-btn sheet-next" aria-label="Next photo"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    <span class="sheet-count"></span>
+    <button type="button" class="sheet-btn sheet-close" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+  </dialog>
+
+  <dialog class="sheet driver-sheet" aria-label="Address for your driver">
+    <div class="driver-in">
+      <p>Please take me to</p>
+      <b>Onederz Phnom Penh</b>
+      <p>near Riverside</p>
+      <a href="tel:+85586911284">+855 86 911 284</a>
+    </div>
+    <button type="button" class="sheet-btn sheet-close" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button>
+  </dialog>
+
+  <!-- Rooms and photos for the pop-ups -->
+  <script type="application/json" id="hotelData">
+{
+ "rooms": [
+  {
+   "name": "Budget Double (Annex Building)",
+   "sum": "2 guests, double bed",
+   "photos": [
+    "room-img/1A1A1785-Edit.webp",
+    "room-img/1A1A1780-Edit.webp",
+    "room-img/1A1A1791-Edit.webp",
+    "room-img/1A1A1793-Edit.webp",
+    "room-img/1A1A1803.webp",
+    "room-img/1A1A1805.webp"
+   ],
+   "has": [
+    "Private bathroom",
+    "Digital safe box",
+    "Air conditioning",
+    "Free Wi-Fi",
+    "TV",
+    "Electric kettle",
+    "Towels",
+    "Socket near the bed",
+    "Refrigerator",
+    "Shampoo, shower gel, hand soap",
+    "Hair dryer"
+   ]
+  },
+  {
+   "name": "Standard Double (Main Building)",
+   "sum": "2 guests, double bed",
+   "photos": [
+    "room-img/1A1A2109-Edit.webp",
+    "room-img/1A1A2095-Edit.webp",
+    "room-img/1A1A2117-Edit.webp",
+    "room-img/1A1A2152.webp",
+    "room-img/1A1A2153.webp",
+    "room-img/1A1A1720.webp"
+   ],
+   "has": [
+    "Private bathroom",
+    "Digital safe box",
+    "Air conditioning",
+    "Free Wi-Fi",
+    "TV",
+    "Electric kettle",
+    "Towels",
+    "Socket near the bed",
+    "Refrigerator",
+    "Shampoo, shower gel, hand soap",
+    "Hair dryer"
+   ]
+  },
+  {
+   "name": "Standard Twin (Main Building)",
+   "sum": "2 guests, 2 single beds",
+   "photos": [
+    "room-img/1A1A1679-Edit.webp",
+    "room-img/1A1A1695-Edit.webp",
+    "room-img/1A1A1713.webp",
+    "room-img/1A1A1720.webp"
+   ],
+   "has": [
+    "Private bathroom",
+    "Digital safe box",
+    "Air conditioning",
+    "Free Wi-Fi",
+    "TV",
+    "Electric kettle",
+    "Towels",
+    "Socket near the bed",
+    "Refrigerator",
+    "Shampoo, shower gel, hand soap",
+    "Hair dryer",
+    "Balcony"
+   ]
+  },
+  {
+   "name": "Triple Room (Main Building)",
+   "sum": "3 guests, double bed + single bed",
+   "photos": [
+    "room-img/1A1A2196-Edit.webp",
+    "room-img/1A1A2198-Edit.webp",
+    "room-img/1A1A2207-Edit.webp",
+    "room-img/1A1A2211-Edit.webp",
+    "room-img/1A1A2217.webp",
+    "room-img/DSC05149.webp"
+   ],
+   "has": [
+    "Private bathroom",
+    "Digital safe box",
+    "Air conditioning",
+    "Free Wi-Fi",
+    "TV",
+    "Electric kettle",
+    "Towels",
+    "Socket near the bed",
+    "Refrigerator",
+    "Shampoo, shower gel, hand soap",
+    "Hair dryer"
+   ]
+  },
+  {
+   "name": "4 Bed Dormitory (Main Building)",
+   "sum": "4 beds, mixed or female only",
+   "photos": [
+    "room-img/1A1A2161-Edit.webp",
+    "room-img/1A1A2154-Edit.webp",
+    "room-img/1A1A1766.webp",
+    "room-img/1A1A1777.webp"
+   ],
+   "has": [
+    "Shared bathroom",
+    "Locker",
+    "Free Wi-Fi",
+    "Air conditioning",
+    "Socket near the bed"
+   ]
+  },
+  {
+   "name": "6 Bed Dormitory (Main Building)",
+   "sum": "6 beds, mixed or female only",
+   "photos": [
+    "room-img/1A1A1726-Edit.webp",
+    "room-img/1A1A1744-Edit.webp",
+    "room-img/1A1A1766.webp",
+    "room-img/1A1A1777.webp"
+   ],
+   "has": [
+    "Shared bathroom",
+    "Locker",
+    "Free Wi-Fi",
+    "Air conditioning",
+    "Socket near the bed"
+   ]
+  },
+  {
+   "name": "10 Bed Dormitory (Main Building)",
+   "sum": "10 beds, mixed",
+   "photos": [
+    "room-img/DSC04916.webp",
+    "room-img/1A1A2169-Edit.webp",
+    "room-img/1A1A1766.webp",
+    "room-img/1A1A1777.webp"
+   ],
+   "has": [
+    "Shared bathroom",
+    "Locker",
+    "Free Wi-Fi",
+    "Air conditioning",
+    "Socket near the bed"
+   ]
+  },
+  {
+   "name": "18 Bed Dormitory (Main Building)",
+   "sum": "18 beds, mixed",
+   "photos": [
+    "room-img/DSC04916.webp",
+    "room-img/1A1A2169-Edit.webp",
+    "room-img/1A1A1766.webp",
+    "room-img/1A1A1777.webp"
+   ],
+   "has": [
+    "Shared bathroom",
+    "Locker",
+    "Free Wi-Fi",
+    "Air conditioning",
+    "Socket near the bed"
+   ]
+  },
+  {
+   "name": "12 Bed Dormitory (Annex Building)",
+   "sum": "12 beds, mixed or female only",
+   "photos": [
+    "room-img/12-bed-dorm.webp",
+    "room-img/1A1A2169-Edit.webp",
+    "room-img/1A1A1766.webp",
+    "room-img/1A1A1777.webp"
+   ],
+   "has": [
+    "Shared bathroom",
+    "Locker",
+    "Free Wi-Fi",
+    "Air conditioning",
+    "Socket near the bed"
+   ]
+  },
+  {
+   "name": "18 Bed Dormitory (Annex Building)",
+   "sum": "18 beds, mixed",
+   "photos": [
+    "room-img/12-bed-dorm.webp",
+    "room-img/1A1A2169-Edit.webp",
+    "room-img/1A1A1766.webp",
+    "room-img/1A1A1777.webp"
+   ],
+   "has": [
+    "Shared bathroom",
+    "Locker",
+    "Free Wi-Fi",
+    "Air conditioning",
+    "Socket near the bed"
+   ]
+  }
+ ],
+ "photos": [
+  "phnom-penh-img/rooftop-swimming-pool.webp",
+  "phnom-penh-img/DSC04783.webp",
+  "phnom-penh-img/1A1A2002.webp",
+  "phnom-penh-img/1A1A1591-HDR.webp",
+  "phnom-penh-img/1A1A1634.webp",
+  "phnom-penh-img/1A1A1814.webp",
+  "phnom-penh-img/1A1A1815.webp",
+  "phnom-penh-img/1A1A1818.webp",
+  "phnom-penh-img/1A1A1842.webp",
+  "phnom-penh-img/DSC04785.webp",
+  "phnom-penh-img/DSC04790.webp",
+  "phnom-penh-img/rooftop-view.webp",
+  "phnom-penh-img/1A1A2021.webp",
+  "phnom-penh-img/1A1A2024.webp",
+  "phnom-penh-img/1A1A2041.webp",
+  "phnom-penh-img/1A1A2050.webp",
+  "phnom-penh-img/1A1A2059.webp",
+  "phnom-penh-img/1A1A2062-Edit.webp",
+  "phnom-penh-img/1A1A2075.webp",
+  "phnom-penh-img/1A1A1905.webp",
+  "phnom-penh-img/1A1A1925.webp",
+  "phnom-penh-img/1A1A2092.webp",
+  "phnom-penh-img/1A1A1587.webp",
+  "phnom-penh-img/ABL3210.webp",
+  "room-img/1A1A1679-Edit.webp",
+  "room-img/1A1A1695-Edit.webp",
+  "room-img/1A1A1713.webp",
+  "room-img/1A1A1780-Edit.webp",
+  "room-img/1A1A1785-Edit.webp",
+  "room-img/1A1A1791-Edit.webp",
+  "room-img/1A1A1793-Edit.webp",
+  "room-img/1A1A1803.webp",
+  "room-img/1A1A1805.webp",
+  "room-img/1A1A2095-Edit.webp",
+  "room-img/1A1A2109-Edit.webp",
+  "room-img/1A1A2117-Edit.webp",
+  "room-img/1A1A2152.webp",
+  "room-img/1A1A2153.webp",
+  "room-img/1A1A2196-Edit.webp",
+  "room-img/1A1A2198-Edit.webp",
+  "room-img/1A1A2211-Edit.webp",
+  "room-img/1A1A2217.webp",
+  "room-img/DSC05149.webp",
+  "room-img/1A1A2207-Edit.webp",
+  "room-img/1A1A1726-Edit.webp",
+  "room-img/1A1A1744-Edit.webp",
+  "room-img/1A1A1766.webp",
+  "room-img/1A1A1779.webp",
+  "room-img/1A1A2154-Edit.webp",
+  "room-img/1A1A2161-Edit.webp",
+  "room-img/1A1A2169-Edit.webp",
+  "room-img/12-bed-dorm.webp",
+  "room-img/DSC04951.webp",
+  "room-img/DSC04916.webp"
+ ]
+}
+  </script>
+  <script src="../home.js"></script>
+  <script src="../hotel.js"></script>
+</body>
+</html>

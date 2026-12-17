@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Onederz Social Hotels &amp; Hostels | Siem Reap, Phnom Penh, Kampot, Sihanoukville, Koh Rong Sanloem &amp; Koh Rong</title>
+  <meta name="description" content="Onederz is a group of six social hotels and hostels across Cambodia: Siem Reap, Phnom Penh, Kampot, Sihanoukville, Koh Rong Sanloem and Koh Rong. Dorm beds and private rooms, pools, beachfront bars and daily activities.">
+  <meta name="keywords" content="Social hotel, Hostel, Cambodia, Siem Reap, Phnom Penh, Kampot, Sihanoukville, Koh Rong Sanloem, Koh Rong, dorm, backpacker">
+  <link rel="icon" type="image/png" href="mobile-image/logo.webp">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body class="is-loading">
+
+  <!-- ========== PLACE ICONS: one landmark per stop, used with <use href="#place-..."> ========== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Siem Reap: Angkor Wat -->
+    <symbol id="place-siem-reap" viewBox="0 0 48 48">
+      <path d="M18 30V19h1.500v-5H21V9.500h1.500L24 3l1.500 6.500H27V14h1.500v5H30v11M6 30v-8h1.500v-4.500h2L11 11.500l1.500 6h2V22H16v8M32 30v-8h1.500v-4.500h2l1.500-6 1.500 6h2V22H42v8"/>
+      <path d="M4 30h40v9H4zM21.500 39v-3.500a2.500 2.500 0 0 1 5 0V39M10 34v5M15.500 34v5M32.500 34v5M38 34v5M2 44h44"/>
+    </symbol>
+    <!-- Phnom Penh: the Royal Palace -->
+    <symbol id="place-phnom-penh" viewBox="0 0 48 48">
+      <path d="M24 2v8c1 5 5 9 11 10H13c6-1 10-5 11-10M17 20v5M31 20v5"/>
+      <path d="M15 25h18c2 3.500 6 6 12 6.500H3C9 31 13 28.500 15 25zM9 31.500V42M18 31.500V42M30 31.500V42M39 31.500V42M5 42h38M3 46h42"/>
+    </symbol>
+    <!-- Kampot: Kampot pepper -->
+    <symbol id="place-kampot" viewBox="0 0 48 48">
+      <path d="M28 9C19 5 8 10 5 25c10 3 21-3 23-16zM10 21.500c5-2 9.500-5 13-8.500M28 9c3-1 5-3 6-6"/>
+      <circle cx="32.500" cy="14" r="3.300"/><circle cx="39.500" cy="16.500" r="3.300"/><circle cx="29.500" cy="21.500" r="3.300"/><circle cx="36.700" cy="23.500" r="3.300"/><circle cx="27.500" cy="29" r="3.300"/><circle cx="34.500" cy="31" r="3.300"/><circle cx="26.500" cy="36.500" r="3.300"/><circle cx="33" cy="38.500" r="3.300"/><circle cx="28.500" cy="43.500" r="2.800"/>
+    </symbol>
+    <!-- Sihanoukville: the island ferry -->
+    <symbol id="place-sihanoukville" viewBox="0 0 48 48">
+      <path d="M18 14V7h6v7M10 27l1-13h19l8 13M16 19h3.500v3.500H16zM24 19h3.500v3.500H24zM3 27h43l-6 10H9z"/>
+      <path d="M3 42.500c3.500 0 3.500 2.500 7 2.500s3.500-2.500 7-2.500 3.500 2.500 7 2.500 3.500-2.500 7-2.500 3.500 2.500 7 2.500 3.500-2.500 7-2.500"/>
+    </symbol>
+    <!-- Koh Rong Sanloem: beach umbrella and lounger -->
+    <symbol id="place-koh-rong-sanloem" viewBox="0 0 48 48">
+      <path transform="rotate(-15 20 22)" d="M4 22a16 16 0 0 1 32 0zM20 6c-5 4-6.500 10-6.500 16M20 6c5 4 6.500 10 6.500 16M20 6V3.500M20 22v18.500"/>
+      <circle cx="41" cy="9" r="3.800"/>
+      <path d="M30 36h9.500l5-8M32 36v4.500M39 36v4.500M3 40.500h42M8 45h7M20 45h12M37 45h4"/>
+    </symbol>
+    <!-- Koh Rong: palm beach -->
+    <symbol id="place-koh-rong" viewBox="0 0 48 48">
+      <path d="M22.500 18c2 7 2.500 13 1 20M25.500 18c3 7 3.500 13 2.500 20"/>
+      <path d="M24 16C20 8 12 7 5 13c7-1 13 0 19 3zM24 16c-8-1-14 4-14 12 4-6 8-9 14-12zM24 16C25 8 32 3 40 6c-7 1-12 4-16 10zM24 16c8-3 16 0 18 8-5-5-11-7-18-8zM24 16c6 1 10 6 9 13-2-6-5-10-9-13z"/>
+      <path d="M4 44c4-4.500 11-6 20-6s16 1.500 20 6z"/>
+    </symbol>
+  </svg>
+
+  <!-- ========== LOADER ========== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img src="mobile-image/onederzlogo.webp" alt="" class="loader-logo">
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <header class="nav" id="nav">
+    <!-- Top row: all six hotels -->
+    <nav class="nav-hotels" aria-label="Our hotels">
+      <div class="nav-hotels-inner">
+        <a href="siem-reap/"><svg class="place-icon" aria-hidden="true"><use href="#place-siem-reap"/></svg>Siem Reap</a>
+        <a href="phnom-penh/"><svg class="place-icon" aria-hidden="true"><use href="#place-phnom-penh"/></svg>Phnom Penh</a>
+        <a href="kampot/"><svg class="place-icon" aria-hidden="true"><use href="#place-kampot"/></svg>Kampot</a>
+        <a href="sihanoukville/"><svg class="place-icon" aria-hidden="true"><use href="#place-sihanoukville"/></svg>Sihanoukville</a>
+        <a href="koh-rong-sanloem/"><svg class="place-icon" aria-hidden="true"><use href="#place-koh-rong-sanloem"/></svg>Koh Rong Sanloem</a>
+        <a href="koh-rong/"><svg class="place-icon" aria-hidden="true"><use href="#place-koh-rong"/></svg>Koh Rong</a>
+      </div>
+    </nav>
+
+    <!-- Main row -->
+    <div class="nav-inner">
+      <a href="./" class="nav-logo" aria-label="Onederz home"></a>
+
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="Main">
+          <a href="#everywhere">Why Onederz</a>
+          <a href="#rooms">Rooms</a>
+          <a href="who-we-are/">Who We Are</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="#heroBooking" class="btn btn-navy btn-sm nav-book">Book Now</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-screen menu for phones and tablets -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu-inner">
+      <p class="menu-label">Our hotels</p>
+      <ul class="menu-hostels">
+        <li><a href="siem-reap/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-siem-reap"/></svg></span> Siem Reap</a></li>
+        <li><a href="phnom-penh/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-phnom-penh"/></svg></span> Phnom Penh</a></li>
+        <li><a href="kampot/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-kampot"/></svg></span> Kampot</a></li>
+        <li><a href="sihanoukville/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-sihanoukville"/></svg></span> Sihanoukville</a></li>
+        <li><a href="koh-rong-sanloem/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-koh-rong-sanloem"/></svg></span> Koh Rong Sanloem</a></li>
+        <li><a href="koh-rong/"><span><svg class="place-icon" aria-hidden="true"><use href="#place-koh-rong"/></svg></span> Koh Rong</a></li>
+      </ul>
+      <div class="menu-links">
+        <a href="#everywhere">Why Onederz</a>
+        <a href="#rooms">Rooms</a>
+        <a href="who-we-are/">Who We Are</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#heroBooking" class="btn btn-navy menu-book">Book Your Stay</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="kampot/kampot-img/IMG_1097.webp">
+        <source src="mobile-image/main-page-cover.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">Onederz Social Hotels &middot; Cambodia</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Beyond Your</span></span>
+          <span class="line"><span><em>Expectation</em></span></span>
+        </h1>
+        <p class="hero-text">Six social hotels, from the temples of Angkor to the white sand of Koh Rong. Dorm beds, private rooms, pools and good people at every stop.</p>
+      </div>
+
+      <!-- Booking bar, styled like a ticket -->
+      <form class="ticket" id="heroBooking" data-booking novalidate>
+        <div class="ticket-field">
+          <label for="heroWhere" id="heroWhereLabel">Where</label>
+          <button type="button" class="pick" id="heroWhere" data-pick="where" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="heroWhereLabel heroWhere">
+            <span class="pick-value is-empty">Choose a hotel</span>
+            <i class="fas fa-chevron-down pick-icon" aria-hidden="true"></i>
+          </button>
+          <input type="hidden" name="where">
+        </div>
+        <div class="ticket-field">
+          <label for="heroIn" id="heroInLabel">Check in</label>
+          <button type="button" class="pick" id="heroIn" data-pick="checkin" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="heroInLabel heroIn">
+            <i class="far fa-calendar pick-cal" aria-hidden="true"></i>
+            <span class="pick-value is-empty">Add date</span>
+          </button>
+          <input type="hidden" name="checkin">
+        </div>
+        <div class="ticket-field">
+          <label for="heroOut" id="heroOutLabel">Check out</label>
+          <button type="button" class="pick" id="heroOut" data-pick="checkout" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="heroOutLabel heroOut">
+            <i class="far fa-calendar pick-cal" aria-hidden="true"></i>
+            <span class="pick-value is-empty">Add date</span>
+          </button>
+          <input type="hidden" name="checkout">
+        </div>
+        <button type="submit" class="ticket-btn"><i class="fas fa-search"></i> <span>Search</span></button>
+        <p class="ticket-error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- ========== THE ROUTE: list of places on the left, the chosen hotel on the right ========== -->
+    <section class="route" id="route">
+      <div class="wrap route-grid">
+        <div class="route-side">
+        <div class="head reveal">
+          <h2>Pick a stop. <strong>We&rsquo;ll keep a bed ready.</strong></h2>
+          <p class="lead">Our six social hotels follow the classic backpacker route through Cambodia, from the temples in the north down to the islands in the south.</p>
+        </div>
+
+        <ol class="stops reveal" role="tablist" aria-orientation="vertical" aria-label="Onederz hotels">
+          <li><button role="tab" class="stop is-active" aria-selected="true" aria-controls="stop-1" id="tab-1" data-stop="1"><b><svg class="place-icon" aria-hidden="true"><use href="#place-siem-reap"/></svg></b><span>Siem Reap</span><small>Temples</small></button></li>
+          <li><button role="tab" class="stop" aria-selected="false" aria-controls="stop-2" id="tab-2" data-stop="2" tabindex="-1"><b><svg class="place-icon" aria-hidden="true"><use href="#place-phnom-penh"/></svg></b><span>Phnom Penh</span><small>Capital city</small></button></li>
+          <li><button role="tab" class="stop" aria-selected="false" aria-controls="stop-3" id="tab-3" data-stop="3" tabindex="-1"><b><svg class="place-icon" aria-hidden="true"><use href="#place-kampot"/></svg></b><span>Kampot</span><small>Riverside</small></button></li>
+          <li><button role="tab" class="stop" aria-selected="false" aria-controls="stop-4" id="tab-4" data-stop="4" tabindex="-1"><b><svg class="place-icon" aria-hidden="true"><use href="#place-sihanoukville"/></svg></b><span>Sihanoukville</span><small>Ferry port</small></button></li>
+          <li><button role="tab" class="stop" aria-selected="false" aria-controls="stop-5" id="tab-5" data-stop="5" tabindex="-1"><b><svg class="place-icon" aria-hidden="true"><use href="#place-koh-rong-sanloem"/></svg></b><span>Koh Rong Sanloem</span><small>Island</small></button></li>
+          <li><button role="tab" class="stop" aria-selected="false" aria-controls="stop-6" id="tab-6" data-stop="6" tabindex="-1"><b><svg class="place-icon" aria-hidden="true"><use href="#place-koh-rong"/></svg></b><span>Koh Rong</span><small>Island</small></button></li>
+        </ol>
+        </div>
+
+        <div class="panels">
+          <!-- 01 Siem Reap -->
+          <article class="panel is-active" id="stop-1" role="tabpanel" aria-labelledby="tab-1">
+            <div class="panel-photos">
+              <span class="photo"><img src="mobile-image/go-to-siemreap-square.webp" alt="Guests swimming in the pool at Onederz Siem Reap" loading="lazy"></span>
+              <span class="photo"><img src="mobile-image/IMG_1732.webp" alt="Visitors walking to a tower of Angkor Wat between tall trees" loading="lazy"></span>
+            </div>
+            <div class="panel-body">
+              <h3>Siem Reap</h3>
+              <p class="panel-tag">Temples by day, Pub Street by night, and four swimming pools to come home to.</p>
+              <ul class="chips">
+                <li><i class="fas fa-swimming-pool"></i> 4 swimming pools</li>
+                <li><i class="fas fa-laptop"></i> Co-working space</li>
+                <li><i class="fas fa-bed"></i> Dorms &amp; private rooms</li>
+              </ul>
+              <ul class="distances">
+                <li><span>Angkor Night Market</span><b>1-min walk</b></li>
+                <li><span>Pub Street</span><b>2-min walk</b></li>
+                <li><span>Old Market</span><b>5-min walk</b></li>
+                <li><span>Angkor Wat</span><b>15-min tuk-tuk</b></li>
+              </ul>
+              <div class="panel-actions">
+                <a href="siem-reap/" class="btn btn-navy">Explore Siem Reap <i class="fas fa-arrow-right"></i></a>
+                <button type="button" class="btn btn-line" data-book="siem-reap">Check dates</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Phnom Penh -->
+          <article class="panel" id="stop-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+            <div class="panel-photos">
+              <span class="photo"><img src="phnom-penh/phnom-penh-img/ABL3210.webp" alt="Rooftop pool and sunbeds at Onederz Phnom Penh" loading="lazy"></span>
+              <span class="photo"><img src="phnom-penh/phnom-penh-img/DSC04785.webp" alt="Guests at the rooftop bar in the evening" loading="lazy"></span>
+            </div>
+            <div class="panel-body">
+              <h3>Phnom Penh</h3>
+              <p class="panel-tag">The capital, close to the Riverside, with a rooftop pool and bar above the city.</p>
+              <ul class="chips">
+                <li><i class="fas fa-swimming-pool"></i> Rooftop pool</li>
+                <li><i class="fas fa-cocktail"></i> Rooftop restaurant &amp; bar</li>
+                <li><i class="fas fa-elevator"></i> Elevator</li>
+              </ul>
+              <ul class="distances">
+                <li><span>Riverside</span><b>5-min walk</b></li>
+                <li><span>Night Market</span><b>5-min walk</b></li>
+                <li><span>Wat Phnom</span><b>10-min walk</b></li>
+                <li><span>Royal Palace</span><b>10-min tuk-tuk</b></li>
+              </ul>
+              <div class="panel-actions">
+                <a href="phnom-penh/" class="btn btn-navy">Explore Phnom Penh <i class="fas fa-arrow-right"></i></a>
+                <button type="button" class="btn btn-line" data-book="phnom-penh">Check dates</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Kampot -->
+          <article class="panel" id="stop-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <div class="panel-photos">
+              <span class="photo"><img src="kampot/kampot-img/IMG1242.webp" alt="Outdoor pool at Onederz Kampot" loading="lazy"></span>
+              <span class="photo"><img src="mobile-image/IMG_1010.webp" alt="Green mountain covered by a cloud, seen across the water" loading="lazy"></span>
+            </div>
+            <div class="panel-body">
+              <h3>Kampot</h3>
+              <p class="panel-tag">A slow riverside town near pepper farms, salt fields and Bokor Mountain.</p>
+              <ul class="chips">
+                <li><i class="fas fa-swimming-pool"></i> Outdoor pool</li>
+                <li><i class="fas fa-motorcycle"></i> Motorbike rental</li>
+                <li><i class="fas fa-mug-hot"></i> Cafe &amp; co-working</li>
+              </ul>
+              <ul class="distances">
+                <li><span>Kampot Market</span><b>5-min walk</b></li>
+                <li><span>Kampot Riverside</span><b>10-min walk</b></li>
+                <li><span>Salt Fields</span><b>15-min drive</b></li>
+                <li><span>Bokor Mountain</span><b>30-min drive</b></li>
+              </ul>
+              <div class="panel-actions">
+                <a href="kampot/" class="btn btn-navy">Explore Kampot <i class="fas fa-arrow-right"></i></a>
+                <button type="button" class="btn btn-line" data-book="kampot">Check dates</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Sihanoukville -->
+          <article class="panel" id="stop-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+            <div class="panel-photos">
+              <span class="photo"><img src="sihanoukville/sihanoukville-img/IMG_3447.webp" alt="Pool with white umbrellas at Onederz Sihanoukville" loading="lazy"></span>
+              <span class="photo"><img src="sihanoukville/sihanoukville-img/IMG_0280.webp" alt="Blue cocktail with pineapple beside the pool" loading="lazy"></span>
+            </div>
+            <div class="panel-body">
+              <h3>Sihanoukville</h3>
+              <p class="panel-tag">Your gateway to the islands: a short walk to the ferry, with a pool while you wait.</p>
+              <ul class="chips">
+                <li><i class="fas fa-swimming-pool"></i> Outdoor pool</li>
+                <li><i class="fas fa-ship"></i> Ferry &amp; bus tickets</li>
+                <li><i class="fas fa-utensils"></i> Poolside restaurant</li>
+              </ul>
+              <ul class="distances">
+                <li><span>Tourism Pier</span><b>10-min walk</b></li>
+                <li><span>City Center</span><b>5-min drive</b></li>
+                <li><span>Ochheuteal Beach</span><b>5&ndash;10 min drive</b></li>
+                <li><span>Otres Beach</span><b>20-min drive</b></li>
+              </ul>
+              <div class="panel-actions">
+                <a href="sihanoukville/" class="btn btn-navy">Explore Sihanoukville <i class="fas fa-arrow-right"></i></a>
+                <button type="button" class="btn btn-line" data-book="sihanoukville">Check dates</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 Koh Rong Sanloem -->
+          <article class="panel" id="stop-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+            <div class="panel-photos">
+              <span class="photo"><img src="koh-rong-sanloem/koh-rong-sanloem-img/IMG4326.webp" alt="Beach chairs facing the sea at Onederz Koh Rong Sanloem" loading="lazy"></span>
+              <span class="photo"><img src="koh-rong-sanloem/koh-rong-sanloem-img/IMG4323.webp" alt="Bungalow with a terrace between green plants" loading="lazy"></span>
+            </div>
+            <div class="panel-body">
+              <h3>Koh Rong Sanloem</h3>
+              <p class="panel-tag">Right on the white sand of Saracen Bay, a two-minute walk from the pier.</p>
+              <ul class="chips">
+                <li><i class="fas fa-umbrella-beach"></i> Direct beach access</li>
+                <li><i class="fas fa-water"></i> Snorkeling &amp; boat trips</li>
+                <li><i class="fas fa-clock"></i> Bar open 7am&ndash;midnight</li>
+              </ul>
+              <ul class="distances">
+                <li><span>Saracen Bay Pier</span><b>2-min walk</b></li>
+                <li><span>Sunset Point</span><b>10-min walk</b></li>
+                <li><span>M&rsquo;Pai Bay</span><b>15-min boat</b></li>
+                <li><span>Lazy Beach</span><b>20-min boat / trek</b></li>
+              </ul>
+              <div class="panel-actions">
+                <a href="koh-rong-sanloem/" class="btn btn-navy">Explore Koh Rong Sanloem <i class="fas fa-arrow-right"></i></a>
+                <button type="button" class="btn btn-line" data-book="koh-rong-sanloem">Check dates</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 Koh Rong -->
+          <article class="panel" id="stop-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+            <div class="panel-photos">
+              <span class="photo"><img src="mobile-image/koh-rong-top.webp" alt="Guests on the beach in front of Onederz Koh Rong" loading="lazy"></span>
+              <span class="photo"><img src="koh-rong/koh-rong-img/IMG_0517.webp" alt="Fire show on the beach at night" loading="lazy"></span>
+            </div>
+            <div class="panel-body">
+              <h3>Koh Rong</h3>
+              <p class="panel-tag">Beachfront on Long Set (4K) Beach, with crystal-clear water at the door.</p>
+              <ul class="chips">
+                <li><i class="fas fa-umbrella-beach"></i> Direct beach access</li>
+                <li><i class="fas fa-table-tennis-paddle-ball"></i> Pool table &amp; table tennis</li>
+                <li><i class="fas fa-ship"></i> Daily boat trips</li>
+              </ul>
+              <ul class="distances">
+                <li><span>Long Set Pier</span><b>5-min walk</b></li>
+                <li><span>Koh Toch Village</span><b>15&ndash;20 min walk</b></li>
+                <li><span>Police Beach</span><b>25-min walk</b></li>
+                <li><span>From Sihanoukville</span><b>45-min speedboat</b></li>
+              </ul>
+              <div class="panel-actions">
+                <a href="koh-rong/" class="btn btn-navy">Explore Koh Rong <i class="fas fa-arrow-right"></i></a>
+                <button type="button" class="btn btn-line" data-book="koh-rong">Check dates</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== WHY ONEDERZ: two photos stay on the left and change while you scroll the six reasons ========== -->
+    <section class="everywhere" id="everywhere">
+      <div class="wrap why-grid">
+        <!-- One big and one small photo for each reason, in the same order as the list. Phones show the photos in the list instead -->
+        <div class="why-stage" aria-hidden="true">
+          <div class="why-big">
+            <img class="is-shown" src="siem-reap/room-img/superior-6bed2.webp" alt="" loading="lazy">
+            <img src="koh-rong/koh-rong-img/IMG_0891.webp" alt="" loading="lazy">
+            <img src="koh-rong/koh-rong-img/kohrong-top-page.webp" alt="" loading="lazy">
+            <img src="kampot/kampot-img/IMG1238.webp" alt="" loading="lazy">
+            <img src="kampot/kampot-img/IMG1244.webp" alt="" loading="lazy">
+            <img src="koh-rong/koh-rong-img/IMG_5250.webp" alt="" loading="lazy">
+          </div>
+          <span class="why-ring"></span>
+          <div class="why-small">
+            <img class="is-shown" src="siem-reap/room-img/superior-double.webp" alt="" loading="lazy">
+            <img src="mobile-image/main-page-img/IMG_0994.webp" alt="" loading="lazy">
+            <img src="siem-reap/siem-reap-img/Onederz (13 of 19).webp" alt="" loading="lazy">
+            <img src="mobile-image/main-page-img/igge-4.webp" alt="" loading="lazy">
+            <img src="mobile-image/service.webp" alt="" loading="lazy">
+            <img src="mobile-image/main-page-img/IMG_2506.webp" alt="" loading="lazy">
+          </div>
+        </div>
+
+        <div class="why-text">
+          <div class="why-head reveal">
+            <h2>Why travellers <br>choose <strong>Onederz</strong></h2>
+            <p>We&rsquo;re a social hotel, not a party hotel. You meet good people, and you still sleep well.</p>
+          </div>
+          <ul class="why-list">
+            <li class="is-active">
+              <img src="siem-reap/room-img/superior-6bed2.webp" alt="Inside a Siem Reap dorm bunk, with a straw hat on the white bedding" loading="lazy">
+            <svg class="why-icon" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M2 5.5V19M2 16h20v3M10 16v-5h8.5a3.5 3.5 0 0 1 3.5 3.5V16"/><circle pathLength="1" cx="6" cy="12.6" r="1.9"/><g class="i-zzz"><path pathLength="1" d="M12 4.6h2.8L12 8h2.8"/><path pathLength="1" d="M17.6 2h2.2l-2.2 2.7h2.2"/></g></svg>
+            <h3>Good sleep comes first</h3>
+            <p>Your bunk has its own curtain, reading lamp and socket. Guest rooms go quiet after 10pm.</p>
+            </li>
+            <li>
+              <img src="koh-rong/koh-rong-img/IMG_0891.webp" alt="Guests smiling together at the bar" loading="lazy">
+            <svg class="why-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="i-chat"><path pathLength="1" d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path pathLength="1" d="M8.6 13.4a4 4 0 0 0 6.8 0"/><path pathLength="1" class="i-eyes" d="M9.2 8.8v1.2M14.8 8.8v1.2"/></g></svg>
+            <h3>Easy to make friends</h3>
+            <p>Join a tour or an event, or just sit in the lounge. It&rsquo;s open all day and all night.</p>
+            </li>
+            <li>
+              <img src="koh-rong/koh-rong-img/kohrong-top-page.webp" alt="Guests relaxing on the white sand under the trees at Onederz Koh Rong" loading="lazy">
+            <svg class="why-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun"><path pathLength="1" d="M7.5 13a4.5 4.5 0 0 1 9 0"/><path pathLength="1" d="M12 3.2v2.4M4.8 6.2l1.7 1.7M19.2 6.2l-1.7 1.7M2.2 13h2M19.8 13h2"/></g><path pathLength="1" class="i-wave" d="M2 17c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path pathLength="1" class="i-wave i-wave-2" d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+            <h3>A pool or a beach, always</h3>
+            <p>Swim in the pool at our four mainland hotels. On the two islands, the sea is at the door.</p>
+            </li>
+            <li>
+              <img src="mobile-image/main-page-img/igge-4.webp" alt="Guests with their arms up in front of a waterfall" loading="lazy">
+            <svg class="why-icon" viewBox="0 0 24 24" aria-hidden="true"><g class="i-bag"><path pathLength="1" d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path pathLength="1" d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path pathLength="1" d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path pathLength="1" d="M8 10h8M8 18h8"/></g></svg>
+            <h3>With you all the way</h3>
+            <p>Six hotels, from the temples to the islands. Stay with us at every stop of your trip.</p>
+            </li>
+            <li>
+              <img src="kampot/kampot-img/IMG1244.webp" alt="The Onederz Kampot team saying hello at reception" loading="lazy">
+            <svg class="why-icon" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 21a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/><path pathLength="1" d="M20 17a8 8 0 1 0-16 0"/><path pathLength="1" class="i-press" d="M10 5.6h4M12 5.6V9"/><path pathLength="1" class="i-ring" d="M5.2 6.6 3.8 5.2M18.8 6.6l1.4-1.4M8 4 7.3 2.2M16 4l.7-1.8"/></svg>
+            <h3>Someone is always here</h3>
+            <p>Reception is open 24 hours to check you in, book a tour or find your next bus.</p>
+            </li>
+            <li>
+              <img src="koh-rong/koh-rong-img/IMG_5250.webp" alt="Guests at the beach bar in the evening" loading="lazy">
+            <svg class="why-icon" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/><path pathLength="1" d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path pathLength="1" d="M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M4 22h16"/><path pathLength="1" class="i-heart" d="M12 10.5 9.8 8.2a1.45 1.45 0 0 1 2.2-1.9 1.45 1.45 0 0 1 2.2 1.9Z"/></svg>
+            <h3>Loved since 2013</h3>
+            <p>Travellers gave us four HostelWorld awards, with Best hostel in Cambodia two times.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <p class="why-more reveal"><b>Also at every Onederz:</b> free Wi-Fi, air conditioning, big lockers, a restaurant and bar, and a paid laundry service.</p>
+      </div>
+    </section>
+
+    <!-- ========== ROOMS: choose dorm or private; a curtain closes and opens on the other room ========== -->
+    <section class="rooms" id="rooms">
+      <div class="wrap">
+        <div class="rooms-head reveal">
+          <h2>Share the fun, or <br>keep it <strong>private</strong>?</h2>
+          <div class="room-switch" role="tablist" aria-label="Type of room">
+            <button class="room-tab is-active" id="tab-dorm" type="button" role="tab" aria-selected="true" aria-controls="room-dorm">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 8.5h18M3 18h18M6 8.5V6.8c0-.5.4-.8.8-.8h3.4c.5 0 .8.4.8.8v1.7M6 18v-1.7c0-.5.4-.8.8-.8h3.4c.5 0 .8.4.8.8V18M16 8.5V18M16 11.7h5M16 14.9h5"/></svg>
+              Dormitory
+            </button>
+            <button class="room-tab" id="tab-private" type="button" role="tab" aria-selected="false" aria-controls="room-private" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19v-5.5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2V19M2.5 16.5h19M4.5 11.5V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v4.5M7 11.5V10c0-.6.4-1 1-1h2.5c.6 0 1 .4 1 1v1.5M12.5 11.5V10c0-.6.4-1 1-1H16c.6 0 1 .4 1 1v1.5"/></svg>
+              Private room
+            </button>
+          </div>
+        </div>
+
+        <article class="room is-active" id="room-dorm" role="tabpanel" aria-labelledby="tab-dorm">
+          <div class="room-view">
+            <img src="siem-reap/gallery/received_1247752259759609.webp" alt="Dorm at Onederz Siem Reap with wooden bunks, curtains and reading lamps" loading="lazy">
+            <!-- Dots on the photo: --x and --y are the place on the photo -->
+            <button class="pin is-open" type="button" style="--x: 47%; --y: 64%"><span>Your own curtain</span></button>
+            <button class="pin pin-left" type="button" style="--x: 68.5%; --y: 57%"><span>Lamp and socket</span></button>
+            <button class="pin" type="button" style="--x: 8.5%; --y: 22%"><span>Air conditioning</span></button>
+            <span class="curtain" aria-hidden="true"></span>
+          </div>
+          <div class="room-card">
+            <img class="room-detail" src="siem-reap/room-img/superior-6bed3.webp" alt="Big wooden lockers beside the bunks in a Siem Reap dorm" loading="lazy">
+            <h3>Dormitory</h3>
+            <p class="room-intro">For social travellers. Rooms with 4 to 18 beds.</p>
+            <ul class="room-list">
+              <li>Pod-style bunk with reading lamp and socket</li>
+              <li>Comfy mattress, blanket and pillows</li>
+              <li>Air conditioning</li>
+              <li>Big secure locker for your bag</li>
+            </ul>
+            <a href="#booking" class="btn btn-navy">Find a dorm bed</a>
+          </div>
+        </article>
+
+        <article class="room" id="room-private" role="tabpanel" aria-labelledby="tab-private">
+          <div class="room-view">
+            <img src="phnom-penh/room-img/1A1A1791-Edit.webp" alt="Double bed with blue cushions in an Onederz private room" loading="lazy">
+            <button class="pin is-open" type="button" style="--x: 36%; --y: 66%"><span>A big bed, just for you</span></button>
+            <button class="pin" type="button" style="--x: 16%; --y: 85%"><span>Fresh towels</span></button>
+            <button class="pin" type="button" style="--x: 17.8%; --y: 56%"><span>Warm bedside lamp</span></button>
+            <span class="curtain" aria-hidden="true"></span>
+          </div>
+          <div class="room-card">
+            <img class="room-detail" src="siem-reap/room-img/superior-balcony.webp" alt="Private balcony looking over the swimming pool" loading="lazy">
+            <h3>Private room</h3>
+            <p class="room-intro">For couples and privacy. Double, twin, triple and family rooms.</p>
+            <ul class="room-list">
+              <li>Private bathroom and air conditioning</li>
+              <li>Kettle with coffee and tea</li>
+              <li>Digital safe box</li>
+              <li>Towels and free Wi-Fi</li>
+            </ul>
+            <a href="#booking" class="btn btn-navy">Find a private room</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== LIFE AT ONEDERZ: photos hang on a string with party lights and swing when they move ========== -->
+    <section class="life">
+      <div class="wrap life-head reveal">
+        <p class="kicker">Life at Onederz</p>
+        <h2>Come for the bed. <br><strong>Stay for the people.</strong></h2>
+      </div>
+      <div class="party-line" tabindex="0" role="region" aria-label="Photos of life at Onederz">
+        <ul class="party-list">
+          <li class="party-item">
+            <svg class="party-rope" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 70 100 2"/></svg>
+            <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+            <figure class="party-photo">
+              <img src="mobile-image/main-page-img/DSC04682.webp" alt="Guests in aprons holding the dishes they cooked" loading="lazy">
+              <figcaption>Cooking class</figcaption>
+            </figure>
+          </li>
+          <li class="party-item is-tall">
+            <svg class="party-rope" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 70 100 2"/></svg>
+            <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+            <figure class="party-photo">
+              <img src="mobile-image/pub-crawl.webp" alt="Big group of guests having fun on the pub crawl" loading="lazy">
+              <figcaption>Pub crawl</figcaption>
+            </figure>
+          </li>
+          <li class="party-item">
+            <svg class="party-rope" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 70 100 2"/></svg>
+            <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+            <figure class="party-photo">
+              <img src="koh-rong/koh-rong-img/IMG_0393.webp" alt="Guests playing volleyball on white sand under the trees" loading="lazy">
+              <figcaption>Beach volleyball</figcaption>
+            </figure>
+          </li>
+          <li class="party-item">
+            <svg class="party-rope" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 70 100 2"/></svg>
+            <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+            <figure class="party-photo">
+              <img src="mobile-image/main-page-img/igge-2.webp" alt="Guests talking around a small table at a local food stall" loading="lazy">
+              <figcaption>Dinner together</figcaption>
+            </figure>
+          </li>
+          <li class="party-item is-tall">
+            <svg class="party-rope" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 70 100 2"/></svg>
+            <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+            <figure class="party-photo">
+              <img src="mobile-image/main-page-img/IMG_2361.webp" alt="Guests riding bicycles along a country road" loading="lazy">
+              <figcaption>Cycling tour</figcaption>
+            </figure>
+          </li>
+          <li class="party-item">
+            <svg class="party-rope" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 70 100 2"/></svg>
+            <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+            <figure class="party-photo">
+              <img src="koh-rong/koh-rong-img/IMG_3903.webp" alt="Fire dancers on the beach at night on Koh Rong" loading="lazy">
+              <figcaption>Fire show</figcaption>
+            </figure>
+          </li>
+          <li class="party-item">
+            <svg class="party-rope" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 70 100 2"/></svg>
+            <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+            <figure class="party-photo">
+              <img src="mobile-image/main-page-img/IMG_0751.webp" alt="Two guests waving from a red kayak" loading="lazy">
+              <figcaption>Kayaking</figcaption>
+            </figure>
+          </li>
+          <li class="party-item">
+            <svg class="party-rope" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 70 100 2"/></svg>
+            <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+            <figure class="party-photo">
+              <img src="mobile-image/main-page-img/igge-6.webp" alt="Guests standing in a circle, looking down at the camera" loading="lazy">
+              <figcaption>New friends</figcaption>
+            </figure>
+          </li>
+          <li class="party-item">
+            <svg class="party-rope" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q50 70 100 2"/></svg>
+            <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+            <figure class="party-photo">
+              <img src="mobile-image/main-page-img/igge-1.webp" alt="Two Khmer dancers in gold costumes" loading="lazy">
+              <figcaption>Khmer dance</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+      <div class="party-nav">
+        <button type="button" class="party-btn" data-move="-1" aria-label="Photos before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="party-btn" data-move="1" aria-label="More photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ========== REVIEWS: a pile of postcards; the top one turns over to show what the guest wrote ========== -->
+    <section class="reviews">
+      <div class="wrap reviews-inner">
+        <div class="reviews-head reveal">
+          <p class="kicker">From our guests</p>
+          <h2>Postcards from <strong>happy travellers</strong></h2>
+          <div class="post-nav">
+            <button type="button" class="post-btn" data-turn="-1" aria-label="Review before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="post-btn" data-turn="1" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+            <span class="post-count" aria-hidden="true"><b>1</b> / 3</span>
+          </div>
+        </div>
+        <div class="post-pile" aria-live="polite">
+          <article class="post" data-pos="0">
+            <div class="post-card">
+              <div class="post-photo" aria-hidden="true">
+                <img src="koh-rong-sanloem/koh-rong-sanloem-img/koh-rong-sanloem-top.webp" alt="" loading="lazy">
+                <p>Greetings from <b>Cambodia</b></p>
+              </div>
+              <blockquote class="post-letter">
+                <div class="post-words">
+                  <p>&ldquo;Best hostel ever. The people were amazing, loads of activities organized by the hostel so we got to know loads of people. We had a private room and they changed the sheets and fresh towels every day.&rdquo;</p>
+                  <footer><b>Kyra Nope</b><small>Google review</small></footer>
+                </div>
+                <div class="post-side">
+                  <svg class="postmark" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="22"/><path d="M74 24q8-6 16 0t16 0 14-2M76 34q8-6 16 0t16 0 12-2M76 46q8-6 16 0t16 0 12-2M74 56q8-6 16 0t16 0 14-2"/><text x="40" y="38">5 / 5</text><text x="40" y="48">GOOGLE</text></svg>
+                  <span class="stamp" aria-hidden="true"><svg><use href="#place-koh-rong-sanloem"/></svg><b>Cambodia</b></span>
+                  <div class="stars" role="img" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                  <p class="post-to" aria-hidden="true"><span>To: Onederz</span><span>Social Hotels</span><span>Cambodia</span></p>
+                </div>
+              </blockquote>
+            </div>
+          </article>
+          <article class="post" data-pos="1">
+            <div class="post-card">
+              <div class="post-photo" aria-hidden="true">
+                <img src="siem-reap/gallery/RS2 (2 of 10).webp" alt="" loading="lazy">
+                <p>Greetings from <b>Cambodia</b></p>
+              </div>
+              <blockquote class="post-letter">
+                <div class="post-words">
+                  <p>&ldquo;This is literally the best hostel in SEA. The staff kindness is on another level. The pools are amazing. Towel change whenever you need. Hostel bar &amp; restaurant, so you don&rsquo;t have to come out.&rdquo;</p>
+                  <footer><b>Klaudia C</b><small>Google review</small></footer>
+                </div>
+                <div class="post-side">
+                  <svg class="postmark" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="22"/><path d="M74 24q8-6 16 0t16 0 14-2M76 34q8-6 16 0t16 0 12-2M76 46q8-6 16 0t16 0 12-2M74 56q8-6 16 0t16 0 14-2"/><text x="40" y="38">5 / 5</text><text x="40" y="48">GOOGLE</text></svg>
+                  <span class="stamp" aria-hidden="true"><svg><use href="#place-siem-reap"/></svg><b>Cambodia</b></span>
+                  <div class="stars" role="img" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                  <p class="post-to" aria-hidden="true"><span>To: Onederz</span><span>Social Hotels</span><span>Cambodia</span></p>
+                </div>
+              </blockquote>
+            </div>
+          </article>
+          <article class="post" data-pos="2">
+            <div class="post-card">
+              <div class="post-photo" aria-hidden="true">
+                <img src="phnom-penh/phnom-penh-img/rooftop-view.webp" alt="" loading="lazy">
+                <p>Greetings from <b>Cambodia</b></p>
+              </div>
+              <blockquote class="post-letter">
+                <div class="post-words">
+                  <p>&ldquo;I loved it. Didn&rsquo;t spend much time at the hostel, didn&rsquo;t join any of the activities they plan, next time I&rsquo;m there I definitely will. Super clean and lots to do. I recommend.&rdquo;</p>
+                  <footer><b>Winnie Nkosi</b><small>Google review</small></footer>
+                </div>
+                <div class="post-side">
+                  <svg class="postmark" viewBox="0 0 120 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="22"/><path d="M74 24q8-6 16 0t16 0 14-2M76 34q8-6 16 0t16 0 12-2M76 46q8-6 16 0t16 0 12-2M74 56q8-6 16 0t16 0 14-2"/><text x="40" y="38">5 / 5</text><text x="40" y="48">GOOGLE</text></svg>
+                  <span class="stamp" aria-hidden="true"><svg><use href="#place-phnom-penh"/></svg><b>Cambodia</b></span>
+                  <div class="stars" role="img" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                  <p class="post-to" aria-hidden="true"><span>To: Onederz</span><span>Social Hotels</span><span>Cambodia</span></p>
+                </div>
+              </blockquote>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BOOK DIRECT: a travel ticket; the small part shows the stay the guest picks ========== -->
+    <section class="book" id="booking">
+      <div class="wrap">
+        <div class="pass reveal">
+          <div class="pass-main">
+            <p class="kicker">Book direct</p>
+            <h2>Best rate when you <strong>book with us</strong></h2>
+            <p class="pass-lead">Pick your hotel and dates. You&rsquo;ll go straight to our secure booking page with your dates filled in.</p>
+          <form class="book-form" id="mainBooking" data-booking novalidate>
+            <div class="book-field">
+              <label for="bookWhere" id="bookWhereLabel">Hotel</label>
+              <button type="button" class="pick" id="bookWhere" data-pick="where" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="bookWhereLabel bookWhere">
+                <span class="pick-value is-empty">Choose a hotel</span>
+                <i class="fas fa-chevron-down pick-icon" aria-hidden="true"></i>
+              </button>
+              <input type="hidden" name="where">
+            </div>
+            <div class="book-dates">
+              <div class="book-field">
+                <label for="bookIn" id="bookInLabel">Check in</label>
+                <button type="button" class="pick" id="bookIn" data-pick="checkin" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="bookInLabel bookIn">
+                  <i class="far fa-calendar pick-cal" aria-hidden="true"></i>
+                  <span class="pick-value is-empty">Add date</span>
+                </button>
+                <input type="hidden" name="checkin">
+              </div>
+              <div class="book-field">
+                <label for="bookOut" id="bookOutLabel">Check out</label>
+                <button type="button" class="pick" id="bookOut" data-pick="checkout" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="bookOutLabel bookOut">
+                  <i class="far fa-calendar pick-cal" aria-hidden="true"></i>
+                  <span class="pick-value is-empty">Add date</span>
+                </button>
+                <input type="hidden" name="checkout">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold book-submit">See prices &amp; book <i class="fas fa-arrow-right"></i></button>
+            <p class="ticket-error" role="alert"></p>
+          </form>
+          </div>
+          <div class="pass-stub" aria-hidden="true">
+            <div class="pass-photo"><img class="pass-first" src="mobile-image/main-page-img/igge-6.webp" alt="" loading="lazy"></div>
+            <span class="pass-stamp"><b>Ready</b>to go</span>
+            <div class="pass-info">
+              <small>Your next stay</small>
+              <b class="pass-name">Where to?</b>
+              <span class="pass-dates">Pick your dates</span>
+              <span class="pass-bars"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER: a night trip past all six hotels, with every hotel's contact under it ========== -->
+  <footer class="footer" id="contact">
+    <div class="footer-sky">
+      <div class="wrap footer-top">
+        <h2>Where to <strong>next?</strong></h2>
+        <div class="footer-book">
+          <p>Reservations for all locations</p>
+          <a href="mailto:onederzreservation@gmail.com">onederzreservation@gmail.com</a>
+          <a href="tel:+855972117100">+855 97 211 7100</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://web.facebook.com/onederz" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/onederzhostels" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- The road, the sea and the tuk-tuk that becomes a boat -->
+      <div class="wrap trip" aria-hidden="true">
+        <div class="trip-map">
+          <span class="trip-sea"></span>
+          <a href="siem-reap/" class="trip-stop" tabindex="-1"><svg><use href="#place-siem-reap"/></svg></a>
+          <a href="phnom-penh/" class="trip-stop" tabindex="-1"><svg><use href="#place-phnom-penh"/></svg></a>
+          <a href="kampot/" class="trip-stop" tabindex="-1"><svg><use href="#place-kampot"/></svg></a>
+          <a href="sihanoukville/" class="trip-stop" tabindex="-1"><svg><use href="#place-sihanoukville"/></svg></a>
+          <a href="koh-rong-sanloem/" class="trip-stop" tabindex="-1"><svg><use href="#place-koh-rong-sanloem"/></svg></a>
+          <a href="koh-rong/" class="trip-stop" tabindex="-1"><svg><use href="#place-koh-rong"/></svg></a>
+          <div class="ride">
+            <svg class="ride-tuk" viewBox="0 0 92 56">
+              <defs><linearGradient id="rideBeam"><stop offset="0" stop-color="#FFE0A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></linearGradient></defs>
+              <path class="beam" d="M84 29L150 16V54z"/>
+              <path class="gold" d="M6 8h42l5 6H2zM5 29h44l-3 13H9z"/>
+              <path class="line" d="M9 14v15M27 14v15M46 14v15M47 38h12M58 38h13l7-11h4M78 27l5 18M66 20c-3 6-3 11-2 16h7M67 23l11 5"/>
+              <circle class="white" cx="68" cy="13" r="4.600"/>
+              <g class="wheel"><circle cx="26" cy="45" r="8.500"/><path d="M26 36.500v17M17.500 45h17"/></g>
+              <g class="wheel"><circle cx="60" cy="46.500" r="7"/><path d="M60 39.500v14M53 46.500h14"/></g>
+              <g class="wheel"><circle cx="83" cy="46.500" r="7"/><path d="M83 39.500v14M76 46.500h14"/></g>
+            </svg>
+            <svg class="ride-boat" viewBox="0 0 92 56">
+              <path class="beam" d="M66 22L140 10V48z"/>
+              <path class="white" d="M22 20h42v14H22z"/>
+              <path class="gold" d="M17 14h52v6H17zM2 33h88L76 52H14z"/>
+              <path class="line" d="M12 33V6M12 7l-10 3.500L12 14"/>
+              <path class="window" d="M27 24h7v6h-7zM39 24h7v6h-7zM51 24h7v6h-7z"/>
+            </svg>
+          </div>
+          <span class="trip-wave"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-ground">
+      <div class="wrap">
+        <div class="footer-hostels">
+        <div class="fh">
+          <a href="siem-reap/" class="fh-name">Siem Reap</a>
+          <a href="mailto:onederzsiemreap@gmail.com">onederzsiemreap<wbr>@gmail.com</a>
+          <a href="tel:+855972117100">+855 97 211 7100</a>
+        </div>
+        <div class="fh">
+          <a href="phnom-penh/" class="fh-name">Phnom Penh</a>
+          <a href="mailto:onederzpp@gmail.com">onederzpp<wbr>@gmail.com</a>
+          <a href="tel:+85586911284">+855 86 911 284</a>
+        </div>
+        <div class="fh">
+          <a href="kampot/" class="fh-name">Kampot</a>
+          <a href="mailto:onederzkampot@gmail.com">onederzkampot<wbr>@gmail.com</a>
+          <a href="tel:+85598309551">+855 98 309 551</a>
+        </div>
+        <div class="fh">
+          <a href="sihanoukville/" class="fh-name">Sihanoukville</a>
+          <a href="mailto:onederzshv@gmail.com">onederzshv<wbr>@gmail.com</a>
+          <a href="tel:+855963390005">+855 96 339 0005</a>
+        </div>
+        <div class="fh">
+          <a href="koh-rong-sanloem/" class="fh-name">Koh Rong Sanloem</a>
+          <a href="mailto:onederzkohrongsanloem@gmail.com">onederzkohrongsanloem<wbr>@gmail.com</a>
+          <a href="tel:+85590200400">+855 90 200 400</a>
+        </div>
+        <div class="fh">
+          <a href="koh-rong/" class="fh-name">Koh Rong</a>
+          <a href="mailto:onederzkohrong@gmail.com">onederzkohrong<wbr>@gmail.com</a>
+          <a href="tel:+855762200400">+855 76 220 0400</a>
+        </div>
+        </div>
+        <div class="footer-bottom">
+          <img src="mobile-image/logo-white.webp" alt="Onederz" class="footer-logo">
+          <p>&copy; <span id="year">2026</span> Onederz. All rights reserved.</p>
+          <a href="who-we-are/">Who We Are</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="home.js"></script>
+</body>
+</html>
